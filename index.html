@@ -6,10 +6,10 @@
   <title>Sebastian Nzioka — Blog, Portfolio &amp; IoT Lab Hub</title>
   <meta name="description" content="Editorial journal, portfolio case studies (Soko, Silo Watch, Fundi), and IoT/hardware lab logs by Sebastian Nzioka." />
 
-  <!-- Fonts: Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,17 +18,18 @@
       theme: {
         extend: {
           colors: {
-            paper: '#F7F5F0',
-            paperLight: '#FAF8F5',
-            stoneSurface: '#EFECE6',
-            ink: '#1A1A19',
-            inkMuted: '#575652',
-            cobalt: '#0047AB',
-            cobaltHover: '#003580',
+            paper: '#FFFFFF',
+            paperLight: '#FAFAFA',
+            stoneSurface: '#F4F4F5',
+            ink: '#171717',
+            inkMuted: '#525252',
+            cobalt: '#1D4ED8',
+            cobaltHover: '#1E40AF',
+            olive: '#15803D',
           },
           fontFamily: {
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
         }
@@ -38,51 +39,50 @@
 
   <style>
     :root {
-      --bg-paper: #F7F5F0;
-      --bg-stone: #EFECE6;
-      --ink: #1A1A19;
-      --hairline: rgba(26, 26, 25, 0.14);
-      --cobalt: #0047AB;
+      --bg-paper: #FFFFFF;
+      --bg-stone: #F4F4F5;
+      --ink: #171717;
+      --hairline: #E5E5E5;
+      --cobalt: #1D4ED8;
+      --olive: #15803D;
     }
 
     body {
       background-color: var(--bg-paper);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hairline architectural rules */
+    /* Clean subtle borders */
     .hairline-b { border-bottom: 1px solid var(--hairline); }
     .hairline-t { border-top: 1px solid var(--hairline); }
     .hairline-r { border-right: 1px solid var(--hairline); }
     .hairline-l { border-left: 1px solid var(--hairline); }
     .hairline-all { border: 1px solid var(--hairline); }
+    .dashed-b { border-bottom: 1px solid var(--hairline); }
 
-    /* Plane 1: Oversized editorial watermark typography */
-    .watermark-text {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(6.5rem, 21vw, 20rem);
-      line-height: 0.84;
-      color: rgba(26, 26, 25, 0.036);
-      user-select: none;
-      pointer-events: none;
-      letter-spacing: -0.035em;
-    }
-
-    /* Plane 3: Elevated editorial cards with offset crisp shadow */
+    /* Clean flat cards */
     .editorial-card {
-      background-color: #FAF8F5;
-      border: 1px solid rgba(26, 26, 25, 0.16);
-      box-shadow: 4px 4px 0px rgba(26, 26, 25, 0.06);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      background-color: #FFFFFF;
+      border: 1px solid #E5E5E5;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .editorial-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px rgba(26, 26, 25, 0.11);
-      border-color: rgba(26, 26, 25, 0.34);
+      border-color: #A3A3A3;
+    }
+
+    /* Clean flat buttons */
+    .btn-tactile {
+      border: 1px solid #E5E5E5;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-tactile:hover {
+      border-color: #A3A3A3;
     }
 
     .tabular-mono {
@@ -90,71 +90,54 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* YSL-inspired split monogram diagonal slash overlay on paper ground */
-    .monogram-slash {
-      background: linear-gradient(
-        112deg,
-        transparent 47.4%,
-        #F7F5F0 47.5%,
-        #F7F5F0 52.5%,
-        transparent 52.6%
-      );
-    }
-
     /* Rich technical prose styling inside reader drawer */
     .prose-editorial h4 {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.65rem;
-      line-height: 1.15;
-      color: #1A1A19;
-      margin-top: 1.35rem;
-      margin-bottom: 0.45rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #171717;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
     }
     .prose-editorial p {
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.7;
     }
     .prose-editorial ul {
-      list-style: none;
-      padding-left: 0;
+      list-style: disc;
+      padding-left: 1.25rem;
       margin-bottom: 1rem;
     }
     .prose-editorial li {
-      position: relative;
-      padding-left: 1.25rem;
       margin-bottom: 0.4rem;
-    }
-    .prose-editorial li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: #0047AB;
-      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.65;
     }
     .prose-editorial pre {
-      background-color: #1A1A19;
-      color: #FAF8F5;
-      padding: 0.9rem 1rem;
-      border-radius: 0.5rem;
+      background-color: #171717;
+      color: #FAFAFA;
+      padding: 1rem;
+      border-radius: 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      line-height: 1.55;
+      font-size: 0.8125rem;
+      line-height: 1.6;
       overflow-x: auto;
       margin: 1rem 0;
     }
     .prose-editorial code.inline-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82em;
-      background-color: #EFECE6;
-      border: 1px solid rgba(26, 26, 25, 0.14);
+      font-size: 0.85em;
+      background-color: #F4F4F5;
+      border: 1px solid #E5E5E5;
       padding: 0.1rem 0.35rem;
-      border-radius: 0.25rem;
+      border-radius: 4px;
     }
 
     /* Subtle custom scrollbar */
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #F7F5F0; }
-    ::-webkit-scrollbar-thumb { background: rgba(26, 26, 25, 0.22); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(26, 26, 25, 0.4); }
+    ::-webkit-scrollbar-track { background: #FAFAFA; }
+    ::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A3A3A3; }
   </style>
 </head>
 <body class="selection:bg-cobalt selection:text-white">
@@ -162,10 +145,10 @@
   <!-- =========================================================
        TOP EDITORIAL NAVIGATION & SECTION TABS
   ========================================================== -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md hairline-b">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-      <!-- Top Bar: Monogram, Identity & Primary Composer CTA -->
-      <div class="h-16 sm:h-20 flex items-center justify-between gap-4">
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm hairline-b">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <!-- Top Bar: Identity & Primary Composer CTA -->
+      <div class="h-16 flex items-center justify-between gap-4">
         <button
           type="button"
           onclick="switchView('all')"
@@ -175,49 +158,57 @@
             SN
           </span>
           <div>
-            <div class="tabular-mono text-xs sm:text-sm font-medium tracking-wider uppercase text-ink">
+            <div class="text-sm sm:text-base font-semibold tracking-tight text-ink leading-none">
               Sebastian Nzioka
             </div>
-            <div class="hidden sm:block tabular-mono text-[11px] text-inkMuted">
-              JOURNAL / PORTFOLIO / IOT LAB ARCHIVE
+            <div class="hidden sm:block text-xs text-inkMuted mt-1">
+              Electrical &amp; Control Systems Engineer
             </div>
           </div>
         </button>
 
         <!-- Action Controls -->
-        <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="openDeployModal()"
+            title="GitHub Pages Deployment Checklist & entries.json sync"
+            class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
+          >
+            <span>GitHub Pages</span>
+          </button>
           <button
             type="button"
             onclick="exportEntriesJson()"
             title="Export archive as JSON"
-            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer"
+            class="btn-tactile hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
           >
-            <span>Export JSON</span>
+            <span>Export</span>
           </button>
           <label
             title="Import archive from JSON"
-            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer"
+            class="btn-tactile hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
           >
-            <span>Import JSON</span>
+            <span>Import</span>
             <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" onchange="importEntriesJson(event)" />
           </label>
           <button
             type="button"
             onclick="openComposer()"
-            class="bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-md transition-colors shadow-sm cursor-pointer inline-flex items-center gap-2"
+            class="bg-ink hover:bg-cobalt text-white rounded-md text-xs font-medium px-3.5 py-1.5 transition-colors cursor-pointer inline-flex items-center gap-1.5"
           >
-            <span>+ New Entry / Update</span>
+            <span>+ Write Entry</span>
           </button>
         </div>
       </div>
 
       <!-- Primary View Tabs Strip -->
-      <nav aria-label="Primary Sections" class="flex items-center gap-1 sm:gap-2 overflow-x-auto hairline-t pt-2 pb-2.5 -mx-5 px-5 sm:mx-0 sm:px-0">
+      <nav aria-label="Primary Sections" class="flex items-center gap-1 overflow-x-auto hairline-t py-2 -mx-5 px-5 sm:mx-0 sm:px-0">
         <button
           type="button"
           data-view="all"
           onclick="switchView('all')"
-          class="view-tab px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider bg-ink text-paper whitespace-nowrap transition-colors cursor-pointer"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-ink whitespace-nowrap transition-colors cursor-pointer"
         >
           All Entries (<span id="count-all">0</span>)
         </button>
@@ -225,15 +216,15 @@
           type="button"
           data-view="blog"
           onclick="switchView('blog')"
-          class="view-tab px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider text-inkMuted hover:text-ink hover:bg-stoneSurface whitespace-nowrap transition-colors cursor-pointer"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperLight whitespace-nowrap transition-colors cursor-pointer"
         >
-          Blog &amp; Field Notes (<span id="count-blog">0</span>)
+          Journal &amp; Notes (<span id="count-blog">0</span>)
         </button>
         <button
           type="button"
           data-view="portfolio"
           onclick="switchView('portfolio')"
-          class="view-tab px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider text-inkMuted hover:text-ink hover:bg-stoneSurface whitespace-nowrap transition-colors cursor-pointer"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperLight whitespace-nowrap transition-colors cursor-pointer"
         >
           Portfolio &amp; IoT (<span id="count-portfolio">0</span>)
         </button>
@@ -241,9 +232,9 @@
           type="button"
           data-view="projects"
           onclick="switchView('projects')"
-          class="view-tab px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider text-inkMuted hover:text-ink hover:bg-stoneSurface whitespace-nowrap transition-colors cursor-pointer"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperLight whitespace-nowrap transition-colors cursor-pointer"
         >
-          Personal Projects &amp; Lab Logs (<span id="count-projects">0</span>)
+          Workbench Logs (<span id="count-projects">0</span>)
         </button>
       </nav>
     </div>
@@ -251,118 +242,84 @@
 
   <main>
     <!-- =========================================================
-         EDITORIAL HERO (INSPIRED BY SPLIT-MONOGRAM POSTER LAYOUT)
+         CLEAN PERSONAL HEADER & PORTRAIT
     ========================================================== -->
-    <section class="relative overflow-hidden hairline-b pt-8 sm:pt-12 pb-12 sm:pb-16">
-      <!-- Plane 1: Subtle Background Watermark -->
-      <div id="watermarkLabel" aria-hidden="true" class="watermark-text absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap z-0">
-        ARCHIVE
-      </div>
+    <section class="hairline-b py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Personal Bio & Portrait Row -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-12">
+          <div class="max-w-2xl">
+            <div class="tabular-mono text-xs text-inkMuted mb-2.5">
+              Nairobi, Kenya &bull; B.Tech. Electrical &amp; Electronic Engineering (Control Systems)
+            </div>
 
-      <!-- Left Edge Editorial Notch (Inspired by reference poster) -->
-      <div aria-hidden="true" class="hidden xl:block absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-10 bg-ink rounded-r-full"></div>
+            <h1 id="heroPosterTitle" class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink leading-tight mb-4">
+              Hi, I&rsquo;m Sebastian Nzioka.
+            </h1>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <!-- Top Metadata Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 hairline-b tabular-mono text-xs text-inkMuted uppercase tracking-widest">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-cobalt inline-block"></span>
-            <span>Nairobi, Kenya &bull; IoT Systems, Commerce &amp; Field Notes</span>
-          </div>
-          <div id="archiveStatusLine">Showing all published notes, case studies &amp; lab logs</div>
-        </div>
-
-        <!-- Editorial Split-Monogram Poster Grid (Inspired by Reference Layout) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center mb-12">
-
-          <!-- Left Micro-Caption Column -->
-          <div class="lg:col-span-3 order-2 lg:order-1 space-y-4">
-            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed lg:text-right">
-              Building resilient <strong class="text-ink font-semibold">IoT telemetry</strong>, low-bandwidth commerce, and field-tested software from Nairobi.
+            <p id="heroSubheading" class="text-base text-inkMuted leading-relaxed mb-4">
+              I&rsquo;m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software&mdash;including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">Soko</strong>, and <strong class="font-medium text-ink">Fundi</strong>.
             </p>
-            <div class="p-3.5 rounded-lg bg-paperLight hairline-all tabular-mono text-[11px] space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-inkMuted">FLAGSHIPS</span>
-                <span class="text-ink font-medium">Soko &bull; Silo Watch &bull; Fundi</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-inkMuted">STORAGE</span>
-                <span class="text-cobalt font-medium">localStorage + JSON</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-inkMuted">UPDATED</span>
-                <span id="lastUpdatedMeta" class="text-ink font-medium">2026-12-03</span>
-              </div>
+
+            <p class="text-sm text-inkMuted leading-relaxed mb-5">
+              This site is my personal workbench: a place where I publish field notes, firmware logs, and progress updates on things I&rsquo;m building.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 text-xs">
+              <a href="mailto:engnzioka@gmail.com" class="font-medium text-cobalt hover:underline">engnzioka@gmail.com</a>
+              <span class="text-inkMuted">&bull;</span>
+              <a href="https://github.com/sebastian-nzioka" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-cobalt hover:underline">GitHub &nearr;</a>
+              <span class="text-inkMuted">&bull;</span>
+              <span id="archiveStatusLine" class="tabular-mono text-inkMuted">
+                Showing all published notes, case studies &amp; lab logs
+              </span>
             </div>
           </div>
 
-          <!-- Center Oversized Architectural Typography with Diagonal Split -->
-          <div class="lg:col-span-6 order-1 lg:order-2 relative py-2">
-            <!-- Dashed Architectural Monogram Backdrop -->
-            <svg aria-hidden="true" viewBox="0 0 320 260" class="w-48 sm:w-64 h-auto mx-auto opacity-15 pointer-events-none select-none">
-              <path d="M55 20 L135 20 L135 110 L215 20 L265 20 L165 130 L270 240 L215 240 L135 150 L135 240 L55 240 Z"
-                    fill="none" stroke="#1A1A19" stroke-width="2" stroke-dasharray="6 6"/>
-            </svg>
-
-            <div class="relative -mt-44 sm:-mt-56 text-center lg:text-left select-none">
-              <div id="heroPosterTitle" class="font-sans font-bold tracking-tighter uppercase text-ink leading-[0.88] text-5xl sm:text-7xl xl:text-[5.1rem]">
-                <div class="pl-6 sm:pl-14">SEBASTIAN</div>
-                <div>NZIOKA</div>
-                <div class="pl-8 sm:pl-16 text-cobalt">IOT &amp; LAB</div>
+          <!-- Clean Minimal Portrait Card -->
+          <div class="shrink-0 w-44 sm:w-48">
+            <div class="rounded-lg hairline-all overflow-hidden bg-paperLight">
+              <div class="aspect-square w-full bg-white overflow-hidden">
+                <img
+                  id="authorPortraitImg"
+                  alt="Sebastian Nzioka"
+                  class="w-full h-full object-cover object-top"
+                />
               </div>
-              <!-- Crisp Diagonal Cut Line across display type -->
-              <div aria-hidden="true" class="hidden sm:block pointer-events-none absolute inset-0 monogram-slash opacity-90"></div>
+              <div class="p-2 bg-paperLight hairline-t flex items-center justify-between gap-1.5">
+                <label class="flex-1 text-center py-1 rounded bg-white hairline-all hover:bg-stoneSurface text-[11px] font-medium text-ink cursor-pointer transition-colors">
+                  Change Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
+                </label>
+                <button
+                  type="button"
+                  onclick="resetPortrait()"
+                  class="px-2 py-1 rounded bg-white hairline-all hover:bg-stoneSurface text-[11px] text-inkMuted hover:text-ink cursor-pointer transition-colors"
+                >
+                  Reset
+                </button>
+              </div>
             </div>
-
-            <p id="heroSubheading" class="mt-6 text-sm sm:text-base text-inkMuted leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Living notebook combining long-form field notes, portfolio case studies (<strong class="text-ink font-medium">Soko</strong>, <strong class="text-ink font-medium">Silo Watch</strong>, and <strong class="text-ink font-medium">Fundi</strong>), and IoT hardware bench logs.
-            </p>
-          </div>
-
-          <!-- Right Editorial Portrait Card (Selected Best Studio Portrait + Custom Upload) -->
-          <div class="lg:col-span-3 order-3 flex flex-col items-start lg:items-end">
-            <div class="w-full max-w-[240px] mx-auto lg:mx-0">
-              <p class="text-[11px] text-inkMuted leading-snug mb-2.5">
-                Systems engineer &amp; product builder designing calm interfaces for physical and digital infrastructure.
-              </p>
-              <div class="editorial-card rounded-lg overflow-hidden bg-white">
-                <div class="aspect-[4/4.6] w-full bg-white overflow-hidden relative group">
-                  <img
-                    id="authorPortraitImg"
-                    alt="Sebastian Nzioka studio portrait"
-                    class="w-full h-full object-cover object-top grayscale contrast-110 group-hover:grayscale-0 transition-all duration-300"
-                  />
-                  <label
-                    title="Swap portrait photo"
-                    class="absolute bottom-2 right-2 px-2.5 py-1 rounded bg-paper/95 hover:bg-cobalt hover:text-white hairline-all tabular-mono text-[10px] uppercase tracking-wider text-ink cursor-pointer transition-colors shadow-xs"
-                  >
-                    Change Photo
-                    <input type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
-                  </label>
-                </div>
-                <div class="px-3 py-2 bg-paperLight hairline-t flex items-center justify-between tabular-mono text-[10px] text-inkMuted">
-                  <span>SEBASTIAN NZIOKA</span>
-                  <button type="button" onclick="resetPortrait()" class="hover:text-cobalt underline cursor-pointer">Reset</button>
-                </div>
-              </div>
+            <div class="tabular-mono text-[11px] text-inkMuted mt-2 text-center">
+              Updated <span id="lastUpdatedMeta">2026-12-03</span>
             </div>
           </div>
         </div>
 
-        <!-- Flagship Portfolio & IoT Trio Quick-Bar (Soko, Silo Watch, Fundi) -->
-        <div class="pt-6 hairline-t">
+        <!-- Flagship Portfolio Trio Quick-Bar (Silo Watch, Soko, Fundi) -->
+        <div class="pt-8 hairline-t">
           <div class="flex items-center justify-between gap-4 mb-4">
-            <span class="tabular-mono text-xs uppercase tracking-widest text-inkMuted">Flagship IoT &amp; Product Systems</span>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Featured Projects</h2>
             <button
               type="button"
               onclick="switchView('portfolio')"
-              class="tabular-mono text-xs uppercase tracking-wider text-cobalt hover:underline cursor-pointer"
+              class="text-xs font-medium text-cobalt hover:underline cursor-pointer"
             >
-              View All Portfolio &rarr;
+              View all portfolio &rarr;
             </button>
           </div>
-          <div id="flagshipStrip" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- Populated dynamically with respective visual diagrams -->
+          <div id="flagshipStrip" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
@@ -371,18 +328,18 @@
     <!-- =========================================================
          FILTERABLE FEED & SEARCH BAR
     ========================================================== -->
-    <section class="py-10 sm:py-14">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <section class="py-10 sm:py-12">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
 
         <!-- Filter Pills + Search Input -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 mb-10 hairline-b">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 hairline-b">
           <!-- Category Filter Buttons -->
-          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter entries by category">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter entries by category">
             <button
               type="button"
               data-category="All"
               onclick="selectCategory('All')"
-              class="cat-btn px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider bg-cobalt text-white transition-colors cursor-pointer"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-ink text-white transition-colors cursor-pointer"
             >
               All
             </button>
@@ -390,15 +347,15 @@
               type="button"
               data-category="Hardware & Systems"
               onclick="selectCategory('Hardware & Systems')"
-              class="cat-btn px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider hairline-all bg-paperLight text-ink hover:bg-stoneSurface transition-colors cursor-pointer"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
             >
-              IoT &amp; Hardware
+              Hardware &amp; IoT
             </button>
             <button
               type="button"
               data-category="Portfolio"
               onclick="selectCategory('Portfolio')"
-              class="cat-btn px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider hairline-all bg-paperLight text-ink hover:bg-stoneSurface transition-colors cursor-pointer"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
             >
               Portfolio
             </button>
@@ -406,7 +363,7 @@
               type="button"
               data-category="Personal Projects"
               onclick="selectCategory('Personal Projects')"
-              class="cat-btn px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider hairline-all bg-paperLight text-ink hover:bg-stoneSurface transition-colors cursor-pointer"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
             >
               Personal Projects
             </button>
@@ -414,28 +371,28 @@
               type="button"
               data-category="Field Notes / Blog"
               onclick="selectCategory('Field Notes / Blog')"
-              class="cat-btn px-3.5 py-2 rounded-md tabular-mono text-xs uppercase tracking-wider hairline-all bg-paperLight text-ink hover:bg-stoneSurface transition-colors cursor-pointer"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
             >
               Field Notes / Blog
             </button>
           </div>
 
           <!-- Search + Reset Controls -->
-          <div class="flex items-center gap-2.5 w-full lg:w-auto">
-            <div class="relative flex-1 lg:w-72">
+          <div class="flex items-center gap-2 w-full lg:w-auto">
+            <div class="relative flex-1 lg:w-64">
               <input
                 id="searchInput"
                 type="search"
                 oninput="handleSearchInput(this.value)"
-                placeholder="Search IoT, Soko, Silo Watch, tags..."
-                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink placeholder:text-inkMuted/70 focus:outline-none focus:border-cobalt"
+                placeholder="Search posts, projects, tags..."
+                class="w-full px-3 py-1.5 rounded-md bg-paper hairline-all text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none focus:border-ink"
               />
             </div>
             <button
               type="button"
               id="clearFiltersBtn"
               onclick="resetAllFilters()"
-              class="hidden px-3 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-inkMuted hover:text-ink transition-colors cursor-pointer"
+              class="hidden px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
             >
               Clear
             </button>
@@ -443,59 +400,58 @@
         </div>
 
         <!-- Inline Status / Toast Banner -->
-        <div id="statusBanner" class="hidden mb-8 p-4 rounded-lg bg-cobalt/10 border border-cobalt flex items-center justify-between gap-4">
+        <div id="statusBanner" class="hidden mb-6 p-3.5 rounded-md bg-stoneSurface hairline-all flex items-center justify-between gap-4">
           <p id="statusBannerText" class="text-sm text-ink"></p>
           <button
             type="button"
             onclick="hideStatusBanner()"
-            class="tabular-mono text-xs uppercase tracking-wider text-cobalt hover:underline cursor-pointer shrink-0"
+            class="text-xs font-medium text-cobalt hover:underline cursor-pointer shrink-0"
           >
             Dismiss
           </button>
         </div>
 
         <!-- Entries Grid -->
-        <div id="entriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div id="entriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Cards rendered by JavaScript -->
         </div>
 
         <!-- Empty State -->
-        <div id="emptyState" class="hidden text-center py-16 px-6 rounded-xl bg-paperLight hairline-all">
-          <div class="tabular-mono text-xs uppercase tracking-widest text-inkMuted mb-2">No Matching Entries</div>
-          <h3 class="font-serif text-3xl text-ink mb-2">Nothing matches your current filter.</h3>
-          <p class="text-sm text-inkMuted max-w-md mx-auto mb-6">
-            Try clearing your search query, switching tabs, or publish a brand-new note or IoT project log.
+        <div id="emptyState" class="hidden text-center py-14 px-6 rounded-lg bg-paperLight hairline-all">
+          <h3 class="text-lg font-semibold text-ink mb-1">No matching entries</h3>
+          <p class="text-sm text-inkMuted max-w-md mx-auto mb-5">
+            Try clearing your search query, switching tabs, or write a new post.
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-3">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
               onclick="resetAllFilters()"
-              class="px-4 py-2.5 rounded-md hairline-all bg-paper hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink cursor-pointer"
+              class="px-3.5 py-2 rounded-md hairline-all bg-paper hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
             >
               Reset Filters
             </button>
             <button
               type="button"
               onclick="openComposer()"
-              class="px-4 py-2.5 rounded-md bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider cursor-pointer"
+              class="px-3.5 py-2 rounded-md bg-ink hover:bg-cobalt text-white text-xs font-medium cursor-pointer"
             >
-              + Create Entry
+              + Write Entry
             </button>
           </div>
         </div>
 
         <!-- Mobile JSON Export/Import Strip -->
-        <div class="mt-12 pt-6 hairline-t flex md:hidden flex-wrap items-center justify-between gap-3">
-          <span class="tabular-mono text-[11px] uppercase tracking-wider text-inkMuted">Archive Backup:</span>
+        <div class="mt-10 pt-6 hairline-t flex md:hidden flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-inkMuted">Archive Backup:</span>
           <div class="flex items-center gap-2">
             <button
               type="button"
               onclick="exportEntriesJson()"
-              class="px-3 py-2 rounded-md hairline-all bg-paperLight tabular-mono text-xs uppercase text-ink cursor-pointer"
+              class="px-3 py-1.5 rounded-md hairline-all bg-paperLight text-xs font-medium text-ink cursor-pointer"
             >
               Export JSON
             </button>
-            <label class="px-3 py-2 rounded-md hairline-all bg-paperLight tabular-mono text-xs uppercase text-ink cursor-pointer">
+            <label class="px-3 py-1.5 rounded-md hairline-all bg-paperLight text-xs font-medium text-ink cursor-pointer">
               Import JSON
               <input type="file" accept="application/json,.json" class="hidden" onchange="importEntriesJson(event)" />
             </label>
@@ -509,16 +465,24 @@
   <!-- =========================================================
        FOOTER
   ========================================================== -->
-  <footer class="bg-paper hairline-t py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 tabular-mono text-xs text-inkMuted">
-      <div>&copy; <span id="footerYear"></span> Sebastian Nzioka &mdash; Personal Blog, Portfolio &amp; IoT Lab Log</div>
+  <footer class="bg-paperLight hairline-t py-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-inkMuted">
+      <div>&copy; <span id="footerYear"></span> Sebastian Nzioka</div>
       <div class="flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          onclick="openDeployModal()"
+          class="hover:text-ink underline underline-offset-4 cursor-pointer"
+        >
+          GitHub Pages Sync
+        </button>
+        <span>&bull;</span>
         <button
           type="button"
           onclick="restoreSeedEntries()"
           class="hover:text-ink underline underline-offset-4 cursor-pointer"
         >
-          Restore Default Seed Entries
+          Restore Default Posts
         </button>
         <span>&bull;</span>
         <span>Nairobi, Kenya</span>
@@ -535,8 +499,8 @@
     <div class="fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto flex flex-col justify-between">
       <div class="p-6 sm:p-10">
         <!-- Top Bar -->
-        <div class="flex items-center justify-between gap-4 pb-5 mb-7 hairline-b">
-          <div class="flex flex-wrap items-center gap-2.5 tabular-mono text-xs uppercase tracking-widest">
+        <div class="flex items-center justify-between gap-3 pb-5 mb-6 hairline-b">
+          <div class="flex flex-wrap items-center gap-2 tabular-mono text-xs uppercase tracking-widest">
             <span id="readerCategory" class="text-cobalt font-medium">CATEGORY</span>
             <span class="text-inkMuted">&bull;</span>
             <span id="readerDate" class="text-inkMuted">2026-12-03</span>
@@ -547,7 +511,7 @@
             <button
               type="button"
               onclick="copyEntryShareLink()"
-              class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-cobalt hover:text-white tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer"
             >
               Share Link
             </button>
@@ -561,11 +525,11 @@
           </div>
         </div>
 
-        <!-- Project Visual Banner inside Reader -->
-        <div id="readerVisualContainer" class="mb-6 rounded-xl overflow-hidden hairline-all bg-stoneSurface"></div>
+        <!-- Cover Illustration / Photo -->
+        <div id="readerVisualContainer" class="mb-6 rounded-xl overflow-hidden hairline-all"></div>
 
-        <!-- Status, Section & Repo/Demo Links -->
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <!-- Status, Section & External Links -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div class="flex flex-wrap items-center gap-2">
             <span id="readerStatus" class="px-2.5 py-1 rounded bg-stoneSurface hairline-all tabular-mono text-xs uppercase text-ink">
               Active
@@ -578,21 +542,20 @@
         </div>
 
         <!-- Title & Summary -->
-        <h2 id="readerTitle" class="font-serif text-4xl sm:text-6xl text-ink leading-[1.02] mb-4"></h2>
+        <h2 id="readerTitle" class="font-serif text-4xl sm:text-5xl text-ink leading-[1.05] mb-4"></h2>
         <p id="readerSummary" class="text-base sm:text-lg text-inkMuted leading-relaxed mb-7 pb-7 hairline-b"></p>
 
-        <!-- Structured IoT / Hardware & System Specs Table -->
+        <!-- Hardware / System Specs Table -->
         <div id="readerSpecsBlock" class="hidden mb-8 rounded-xl bg-paperLight hairline-all overflow-hidden">
-          <div class="px-5 py-3 bg-stoneSurface hairline-b flex items-center justify-between">
-            <h3 class="tabular-mono text-xs uppercase tracking-widest text-cobalt font-medium">Hardware, Firmware &amp; System Specs</h3>
-            <span class="tabular-mono text-[10px] uppercase text-inkMuted">TECH SHEET</span>
+          <div class="px-4 py-2.5 bg-stoneSurface hairline-b tabular-mono text-[11px] uppercase tracking-widest text-ink">
+            System &amp; Hardware Specifications
           </div>
-          <dl id="readerSpecsGrid" class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 divide-ink/10"></dl>
+          <dl id="readerSpecsGrid" class="grid grid-cols-1 sm:grid-cols-2"></dl>
         </div>
 
-        <!-- Full Body Notes (Supports Markdown & Code Blocks) -->
+        <!-- Full Body Notes -->
         <div class="mb-8">
-          <h3 class="tabular-mono text-xs uppercase tracking-widest text-ink mb-3">Full Notes &amp; Architecture</h3>
+          <h3 class="tabular-mono text-xs uppercase tracking-widest text-ink mb-3">Full Notes &amp; Technical Context</h3>
           <div id="readerBody" class="prose-editorial text-sm sm:text-base text-ink leading-relaxed"></div>
         </div>
 
@@ -602,23 +565,19 @@
           <ul id="readerMilestones" class="space-y-2.5 text-sm text-ink"></ul>
         </div>
 
-        <!-- Chronological Project Changelog / Lab Updates -->
-        <div id="readerChangelogBlock" class="mb-8 p-5 rounded-xl bg-paperLight hairline-all">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <h3 class="tabular-mono text-xs uppercase tracking-widest text-ink font-medium">Build Progression &amp; Lab Updates</h3>
+        <!-- Chronological Lab / Build Changelog -->
+        <div class="mb-8 p-5 rounded-xl bg-paperLight hairline-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="tabular-mono text-xs uppercase tracking-widest text-ink">Chronological Build &amp; Lab Updates</h3>
             <span id="readerChangelogCount" class="tabular-mono text-[11px] text-inkMuted">0 updates</span>
           </div>
-
-          <div id="readerChangelogList" class="space-y-3.5 mb-5"></div>
-
-          <!-- Quick Append Update Form -->
-          <form onsubmit="appendChangelogUpdate(event)" class="pt-4 hairline-t flex flex-col sm:flex-row gap-2">
+          <div id="readerChangelogList" class="space-y-3 mb-4"></div>
+          <form onsubmit="appendChangelogUpdate(event)" class="flex flex-col sm:flex-row gap-2 pt-3 hairline-t">
             <input
               id="quickUpdateInput"
               type="text"
-              required
-              placeholder="Append a dated build note or field test update..."
-              class="flex-1 px-3 py-2 rounded-md bg-paper hairline-all text-xs text-ink placeholder:text-inkMuted/70 focus:outline-none focus:border-cobalt"
+              placeholder="Log a new bench test, firmware tweak, or milestone..."
+              class="flex-1 px-3 py-2 rounded-md bg-paper hairline-all text-xs text-ink focus:outline-none focus:border-cobalt"
             />
             <button
               type="submit"
@@ -636,22 +595,22 @@
         </div>
 
         <!-- Previous / Next Entry Navigation -->
-        <div class="pt-6 hairline-t grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3 pt-6 hairline-t">
           <button
             type="button"
             id="readerPrevBtn"
-            class="text-left p-3.5 rounded-lg bg-paperLight hover:bg-stoneSurface hairline-all transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+            class="text-left p-3 rounded-lg hairline-all bg-paperLight hover:bg-stoneSurface disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
-            <div class="tabular-mono text-[10px] uppercase tracking-wider text-inkMuted mb-1">&larr; Newer / Previous</div>
-            <div id="readerPrevTitle" class="font-serif text-lg text-ink truncate">None</div>
+            <div class="tabular-mono text-[10px] uppercase tracking-wider text-inkMuted mb-1">&larr; Previous</div>
+            <div id="readerPrevTitle" class="text-xs font-medium text-ink truncate">Start of archive</div>
           </button>
           <button
             type="button"
             id="readerNextBtn"
-            class="text-right p-3.5 rounded-lg bg-paperLight hover:bg-stoneSurface hairline-all transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+            class="text-right p-3 rounded-lg hairline-all bg-paperLight hover:bg-stoneSurface disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
-            <div class="tabular-mono text-[10px] uppercase tracking-wider text-inkMuted mb-1">Older / Next &rarr;</div>
-            <div id="readerNextTitle" class="font-serif text-lg text-ink truncate">None</div>
+            <div class="tabular-mono text-[10px] uppercase tracking-wider text-inkMuted mb-1">Next &rarr;</div>
+            <div id="readerNextTitle" class="text-xs font-medium text-ink truncate">End of archive</div>
           </button>
         </div>
       </div>
@@ -670,7 +629,7 @@
           id="readerEditBtn"
           class="px-5 py-2.5 rounded-md bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
         >
-          Edit Full Entry &rarr;
+          Edit Entry &rarr;
         </button>
       </div>
     </div>
@@ -701,6 +660,7 @@
 
         <form id="entryForm" onsubmit="saveEntryFromForm(event)" class="space-y-5">
           <input type="hidden" id="entryIdInput" />
+          <input type="hidden" id="entryCustomImageInput" />
 
           <!-- Title -->
           <div>
@@ -748,32 +708,45 @@
             </div>
           </div>
 
-          <!-- Visual Illustration Preset or Custom Upload -->
-          <div class="p-4 rounded-lg bg-paperLight hairline-all space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <label for="entryVisualPresetInput" class="tabular-mono text-xs uppercase tracking-wider text-ink">
-                Project Cover Illustration / Photo
+          <!-- Visual Schematic Preset + Custom Image Upload -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="entryVisualPresetInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                IoT / System Diagram Preset
               </label>
-              <label class="px-2.5 py-1 rounded bg-stoneSurface hover:bg-cobalt hover:text-white hairline-all tabular-mono text-[11px] uppercase cursor-pointer transition-colors">
-                Upload Image File
-                <input type="file" accept="image/*" class="hidden" onchange="handleEntryImageUpload(event)" />
-              </label>
+              <select
+                id="entryVisualPresetInput"
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+              >
+                <option value="auto">Auto-Detect from Title/Tags</option>
+                <option value="silo-watch">Silo Watch — Grain Probe &amp; Telemetry</option>
+                <option value="sensor-bench">ESP32-S3 — PCB &amp; Sensor Airflow</option>
+                <option value="soko">Soko — Mobile STK Checkout &amp; Ledger</option>
+                <option value="fundi">Fundi — 3-Node Trades Dispatch</option>
+                <option value="editorial">Editorial — Field Note Typography</option>
+              </select>
             </div>
-            <select
-              id="entryVisualPresetInput"
-              class="w-full px-3.5 py-2 rounded-md bg-paper hairline-all text-xs tabular-mono text-ink focus:outline-none focus:border-cobalt"
-            >
-              <option value="auto">Auto-select Architectural / IoT Schematic</option>
-              <option value="silo-watch">IoT Schematic: Grain Silo Telemetry &amp; LoRaWAN</option>
-              <option value="sensor-bench">IoT Schematic: PCB &amp; Airflow Sensor Bench</option>
-              <option value="soko">System Diagram: Soko Commerce &amp; STK Edge</option>
-              <option value="fundi">System Diagram: Fundi Dispatch &amp; Verification</option>
-              <option value="editorial">Editorial Grid: Typography &amp; Local-First Notes</option>
-            </select>
-            <input type="hidden" id="entryCustomImageInput" />
-            <div id="entryImagePreviewStatus" class="hidden tabular-mono text-[11px] text-cobalt flex items-center justify-between">
-              <span>Custom uploaded image attached.</span>
-              <button type="button" onclick="clearEntryCustomImage()" class="underline cursor-pointer">Remove custom image</button>
+
+            <div>
+              <label class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                Or Upload Hardware / Cover Photo
+              </label>
+              <div class="flex items-center gap-2">
+                <label class="flex-1 text-center px-3 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink cursor-pointer">
+                  Upload Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="handleEntryImageUpload(event)" />
+                </label>
+                <button
+                  type="button"
+                  onclick="clearEntryCustomImage()"
+                  class="px-3 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase text-inkMuted hover:text-ink cursor-pointer"
+                >
+                  Clear
+                </button>
+              </div>
+              <div id="entryImagePreviewStatus" class="hidden mt-1.5 tabular-mono text-[11px] text-cobalt">
+                Custom compressed photo attached.
+              </div>
             </div>
           </div>
 
@@ -786,7 +759,7 @@
               <input
                 id="entryStatusInput"
                 type="text"
-                placeholder="e.g. Shipped, In Progress, IoT Field Log"
+                placeholder="e.g. Active IoT System, Shipped, Lab Log"
                 class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
@@ -819,39 +792,36 @@
 
           <!-- Full Body Notes -->
           <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label for="entryBodyInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink">
-                Full Notes / Case Study / Lab Log *
-              </label>
-              <span class="tabular-mono text-[10px] text-inkMuted">Supports ## Headings, **bold**, - lists &amp; ```code```</span>
-            </div>
+            <label for="entryBodyInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              Full Notes / Case Study / Lab Log * (supports ## Headings, **bold**, - lists, `code`)
+            </label>
             <textarea
               id="entryBodyInput"
               rows="6"
               required
-              placeholder="Write full notes, firmware architecture, sensor calibration, or lessons learned..."
+              placeholder="Write full notes, firmware architecture decisions, lessons learned, or project updates..."
               class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
             ></textarea>
           </div>
 
-          <!-- Optional IoT / Technical Specifications (Key: Value per line) -->
+          <!-- Hardware / System Specs (Key: Value per line) -->
           <div>
             <label for="entrySpecsInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
-              IoT / System Specs (Optional — Format: <span class="text-cobalt">Key: Value</span> per line)
+              Hardware / System Specs (Key: Value per line)
             </label>
             <textarea
               id="entrySpecsInput"
               rows="3"
-              placeholder="MCU / Compute: ESP32-S3 Dual-Core&#10;Connectivity: LoRaWAN 868MHz + MQTT&#10;Sensors: SHT45 Temp/RH + Ultrasonic Level&#10;Power Budget: 18µA Deep Sleep / 6W Solar"
-              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-xs tabular-mono text-ink focus:outline-none focus:border-cobalt"
+              placeholder="MCU & Radio: ESP32-WROOM / LoRaWAN&#10;Sensors: DHT22 & SHT45&#10;Power Stage: AMS1117-3.3 Regulated"
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
             ></textarea>
           </div>
 
-          <!-- Optional Demo / Repository Links -->
+          <!-- GitHub / Demo Links -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="entryRepoUrlInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
-                GitHub / Schematic URL (Optional)
+                GitHub / Spec URL (optional)
               </label>
               <input
                 id="entryRepoUrlInput"
@@ -860,9 +830,10 @@
                 class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
               />
             </div>
+
             <div>
               <label for="entryDemoUrlInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
-                Live Demo / Telemetry URL (Optional)
+                Live Demo URL (optional)
               </label>
               <input
                 id="entryDemoUrlInput"
@@ -881,7 +852,7 @@
             <textarea
               id="entryMilestonesInput"
               rows="3"
-              placeholder="LoRaWAN packet interval tuned to 15 min&#10;M-Pesa STK Push webhook verification&#10;Published v1.2 field report"
+              placeholder="Sub-second mobile checkout flow&#10;M-Pesa STK Push webhook verification&#10;Published v1.2 field report"
               class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
             ></textarea>
           </div>
@@ -894,7 +865,7 @@
             <input
               id="entryTagsInput"
               type="text"
-              placeholder="iot, silo-watch, telemetry, esp32, nairobi"
+              placeholder="iot, silo-watch, esp32, nairobi, telemetry"
               class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
             />
           </div>
@@ -916,6 +887,92 @@
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GITHUB PAGES DEPLOYMENT CHECKLIST & ENTRIES.JSON MODAL
+  ========================================================== -->
+  <div id="deployModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="deployModalTitle">
+    <div onclick="closeDeployModal()" class="fixed inset-0 bg-ink/45 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl rounded-xl bg-paper p-6 sm:p-8 editorial-card max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 mb-6 hairline-b">
+        <div>
+          <span class="tabular-mono text-xs uppercase tracking-widest text-cobalt block mb-1">Static Publishing Workflow</span>
+          <h3 id="deployModalTitle" class="font-serif text-3xl sm:text-4xl text-ink leading-none">GitHub Pages Deployment Checklist</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeDeployModal()"
+          class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-ink hover:text-paper tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Close [ESC]
+        </button>
+      </div>
+
+      <p class="text-sm text-inkMuted leading-relaxed mb-5">
+        Because this site runs cleanly without a backend server, edits you make in the browser live in <code class="px-1.5 py-0.5 rounded bg-stoneSurface tabular-mono text-xs text-ink">localStorage</code> until you commit an <code class="px-1.5 py-0.5 rounded bg-stoneSurface tabular-mono text-xs text-ink">entries.json</code> snapshot to your GitHub repository. On page load, the site automatically fetches <code class="px-1.5 py-0.5 rounded bg-stoneSurface tabular-mono text-xs text-ink">./entries.json</code> so visitors see your latest published notes and IoT logs.
+      </p>
+
+      <!-- 4-Step Deployment Checklist -->
+      <ol class="space-y-3 mb-6 text-sm text-ink">
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">01</span>
+          <div>
+            <strong class="font-semibold">Create a GitHub Repository:</strong> Create a repository on GitHub (e.g., <code class="tabular-mono text-xs bg-stoneSurface px-1 py-0.5 rounded">sebastian-nzioka.github.io</code> or <code class="tabular-mono text-xs bg-stoneSurface px-1 py-0.5 rounded">iot-lab-blog</code>).
+          </div>
+        </li>
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">02</span>
+          <div>
+            <strong class="font-semibold">Upload <code class="tabular-mono text-xs">index.html</code>:</strong> Place this HTML file in the root of your <code class="tabular-mono text-xs">main</code> branch.
+          </div>
+        </li>
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">03</span>
+          <div>
+            <strong class="font-semibold">Commit <code class="tabular-mono text-xs">entries.json</code>:</strong> Click <strong>Copy entries.json Payload</strong> (or <strong>Download entries.json</strong>) below and save it next to <code class="tabular-mono text-xs">index.html</code> in your repo whenever you publish new posts.
+          </div>
+        </li>
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">04</span>
+          <div>
+            <strong class="font-semibold">Enable GitHub Pages:</strong> Open <em>Settings &rarr; Pages</em> in your repository, choose <strong>Deploy from a branch</strong>, select <code class="tabular-mono text-xs">main</code> and <code class="tabular-mono text-xs">/(root)</code>, and click <strong>Save</strong>.
+          </div>
+        </li>
+      </ol>
+
+      <!-- Live JSON Preview Box -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="tabular-mono text-xs uppercase tracking-wider text-inkMuted">Formatted entries.json Payload (<span id="deployEntryCount">0</span> entries)</span>
+          <span id="remoteSyncBadge" class="tabular-mono text-[11px] text-cobalt">Ready to copy</span>
+        </div>
+        <textarea
+          id="deployJsonPreview"
+          readonly
+          rows="6"
+          class="w-full p-3 rounded-lg bg-ink text-paper tabular-mono text-xs leading-relaxed focus:outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 hairline-t">
+        <button
+          type="button"
+          onclick="downloadEntriesJsonFile()"
+          class="px-4 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer"
+        >
+          Download entries.json
+        </button>
+        <button
+          type="button"
+          onclick="copyEntriesJsonPayload()"
+          class="px-5 py-2.5 rounded-md bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Copy entries.json Payload
+        </button>
       </div>
     </div>
   </div>
@@ -955,33 +1012,25 @@
     const STORAGE_KEY = 'sn_studio_hub_entries_v2';
     const PORTRAIT_STORAGE_KEY = 'sn_studio_author_portrait_v1';
 
-    // Default clean studio portrait (crisp white backdrop, editorial contrast)
-    // Users can swap to any of their own photos anytime via the "Change Photo" button.
+    // Default clean studio portrait placeholder (crisp white backdrop, editorial contrast)
     const DEFAULT_PORTRAIT_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460">
         <rect width="400" height="460" fill="#FFFFFF"/>
-        <!-- Subtle architectural framing lines -->
         <line x1="24" y1="24" x2="376" y2="24" stroke="#1A1A19" stroke-opacity="0.12" stroke-width="1"/>
         <line x1="24" y1="436" x2="376" y2="436" stroke="#1A1A19" stroke-opacity="0.12" stroke-width="1"/>
-        <!-- Clean minimalist studio silhouette & collar -->
         <path d="M72 460 C84 378, 132 346, 200 346 C268 346, 316 378, 328 460 Z" fill="#FAF8F5" stroke="#1A1A19" stroke-width="2"/>
-        <!-- Shirt collar & silver chain accent -->
         <path d="M158 348 L200 404 L242 348" fill="none" stroke="#1A1A19" stroke-width="2"/>
         <path d="M174 352 Q200 412 226 352" fill="none" stroke="#575652" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <!-- Neck -->
         <rect x="174" y="284" width="52" height="68" rx="18" fill="#EFECE6" stroke="#1A1A19" stroke-width="2"/>
-        <!-- Head contour -->
         <path d="M132 194 C132 128, 268 128, 268 194 L264 242 C260 288, 232 312, 200 312 C168 312, 140 288, 136 242 Z" fill="#F7F5F0" stroke="#1A1A19" stroke-width="2.2"/>
-        <!-- Hairline -->
         <path d="M133 184 C136 124, 264 124, 267 184 C256 154, 144 154, 133 184 Z" fill="#1A1A19"/>
-        <!-- Minimalist facial features -->
         <line x1="160" y1="196" x2="184" y2="194" stroke="#1A1A19" stroke-width="2.4" stroke-linecap="round"/>
         <line x1="216" y1="194" x2="240" y2="196" stroke="#1A1A19" stroke-width="2.4" stroke-linecap="round"/>
         <circle cx="172" cy="208" r="4" fill="#1A1A19"/>
         <circle cx="228" cy="208" r="4" fill="#1A1A19"/>
         <path d="M200 206 L195 236 L205 238" fill="none" stroke="#1A1A19" stroke-width="1.8" stroke-linecap="round"/>
         <path d="M182 264 Q200 272 218 264" fill="none" stroke="#1A1A19" stroke-width="2.2" stroke-linecap="round"/>
-        <text x="200" y="424" text-anchor="middle" font-family="monospace" font-size="11" fill="#0047AB" letter-spacing="2">CLICK "CHANGE PHOTO" TO USE YOUR PORTRAIT</text>
+        <text x="200" y="424" text-anchor="middle" font-family="monospace" font-size="11" fill="#0047AB" letter-spacing="1.5">CLICK "CHANGE PHOTO" TO USE YOUR PORTRAIT</text>
       </svg>
     `)}`;
 
@@ -990,120 +1039,103 @@
       const svgs = {
         'silo-watch': `
           <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-            <rect width="640" height="280" fill="#EFECE6"/>
-            <!-- Architectural grid -->
-            <g stroke="#1A1A19" stroke-opacity="0.08" stroke-width="1">
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <g stroke="#1F1E1B" stroke-opacity="0.09" stroke-width="1">
               <line x1="0" y1="56" x2="640" y2="56"/><line x1="0" y1="112" x2="640" y2="112"/>
               <line x1="0" y1="168" x2="640" y2="168"/><line x1="0" y1="224" x2="640" y2="224"/>
               <line x1="128" y1="0" x2="128" y2="280"/><line x1="256" y1="0" x2="256" y2="280"/>
               <line x1="384" y1="0" x2="384" y2="280"/><line x1="512" y1="0" x2="512" y2="280"/>
             </g>
-            <!-- Grain Silo Cross-Section -->
-            <path d="M84 82 L144 44 L204 82 L204 226 L84 226 Z" fill="#FAF8F5" stroke="#1A1A19" stroke-width="2"/>
-            <line x1="84" y1="82" x2="204" y2="82" stroke="#1A1A19" stroke-width="1.5"/>
-            <!-- Grain Fill Level -->
-            <path d="M86 132 Q144 118 202 132 L202 224 L86 224 Z" fill="#0047AB" fill-opacity="0.12"/>
-            <!-- Vertical Multi-Point Temperature & Moisture Probe -->
-            <line x1="144" y1="68" x2="144" y2="212" stroke="#0047AB" stroke-width="2.5"/>
-            <circle cx="144" cy="108" r="5" fill="#0047AB"/>
-            <circle cx="144" cy="148" r="5" fill="#0047AB"/>
-            <circle cx="144" cy="188" r="5" fill="#0047AB"/>
-            <!-- LoRaWAN Radio Waves -->
-            <path d="M222 76 Q236 62 250 76" fill="none" stroke="#0047AB" stroke-width="2"/>
-            <path d="M216 66 Q236 46 256 66" fill="none" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.6"/>
-            <!-- Telemetry Waveform Panel -->
-            <rect x="282" y="48" width="314" height="180" rx="8" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.5"/>
-            <text x="302" y="76" font-family="monospace" font-size="11" fill="#575652">SILO-04 // EQUILIBRIUM MOISTURE &amp; TEMP</text>
-            <text x="302" y="106" font-family="monospace" font-size="22" font-weight="bold" fill="#1A1A19">23.4°C  <tspan fill="#0047AB">12.8% RH</tspan></text>
-            <!-- Sparkline -->
-            <polyline points="302,178 342,172 382,175 422,162 462,158 502,144 542,148 574,142" fill="none" stroke="#0047AB" stroke-width="2.5"/>
-            <line x1="302" y1="134" x2="574" y2="134" stroke="#1A1A19" stroke-dasharray="4 4" stroke-opacity="0.4"/>
-            <text x="302" y="208" font-family="monospace" font-size="10" fill="#0047AB">STATUS: NOMINAL // SPOILAGE RISK LOW</text>
+            <path d="M84 82 L144 44 L204 82 L204 226 L84 226 Z" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="2"/>
+            <line x1="84" y1="82" x2="204" y2="82" stroke="#1F1E1B" stroke-width="1.5"/>
+            <path d="M86 132 Q144 118 202 132 L202 224 L86 224 Z" fill="#B44C2E" fill-opacity="0.14"/>
+            <line x1="144" y1="68" x2="144" y2="212" stroke="#B44C2E" stroke-width="2.5"/>
+            <circle cx="144" cy="108" r="5" fill="#B44C2E"/>
+            <circle cx="144" cy="148" r="5" fill="#B44C2E"/>
+            <circle cx="144" cy="188" r="5" fill="#B44C2E"/>
+            <path d="M222 76 Q236 62 250 76" fill="none" stroke="#B44C2E" stroke-width="2"/>
+            <path d="M216 66 Q236 46 256 66" fill="none" stroke="#B44C2E" stroke-width="1.5" stroke-opacity="0.6"/>
+            <rect x="282" y="48" width="314" height="180" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="302" y="76" font-family="monospace" font-size="11" fill="#5C5850">SILO-04 // EQUILIBRIUM MOISTURE &amp; TEMP</text>
+            <text x="302" y="106" font-family="monospace" font-size="22" font-weight="bold" fill="#1F1E1B">23.4°C  <tspan fill="#B44C2E">12.8% RH</tspan></text>
+            <polyline points="302,178 342,172 382,175 422,162 462,158 502,144 542,148 574,142" fill="none" stroke="#B44C2E" stroke-width="2.5"/>
+            <line x1="302" y1="134" x2="574" y2="134" stroke="#1F1E1B" stroke-dasharray="4 4" stroke-opacity="0.4"/>
+            <text x="302" y="208" font-family="monospace" font-size="10" fill="#2F5233">STATUS: NOMINAL // SPOILAGE RISK LOW</text>
           </svg>
         `,
         'sensor-bench': `
           <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-            <rect width="640" height="280" fill="#EFECE6"/>
-            <!-- PCB Board Outline -->
-            <rect x="64" y="44" width="276" height="192" rx="10" fill="#FAF8F5" stroke="#1A1A19" stroke-width="2"/>
-            <!-- Mounting Holes -->
-            <circle cx="82" cy="62" r="5" fill="#EFECE6" stroke="#1A1A19" stroke-width="1.5"/>
-            <circle cx="322" cy="62" r="5" fill="#EFECE6" stroke="#1A1A19" stroke-width="1.5"/>
-            <circle cx="82" cy="218" r="5" fill="#EFECE6" stroke="#1A1A19" stroke-width="1.5"/>
-            <circle cx="322" cy="218" r="5" fill="#EFECE6" stroke="#1A1A19" stroke-width="1.5"/>
-            <!-- ESP32 / MCU Chip -->
-            <rect x="112" y="88" width="76" height="76" rx="4" fill="#1A1A19"/>
-            <text x="150" y="130" text-anchor="middle" font-family="monospace" font-size="11" fill="#FAF8F5">ESP32-S3</text>
-            <!-- Copper Traces -->
-            <polyline points="188,112 228,112 246,94 274,94" fill="none" stroke="#0047AB" stroke-width="2"/>
-            <polyline points="188,140 234,140 254,162 274,162" fill="none" stroke="#0047AB" stroke-width="2"/>
-            <!-- BME280 / SHT45 Sensor Node -->
-            <rect x="274" y="78" width="38" height="34" rx="3" fill="#0047AB" fill-opacity="0.15" stroke="#0047AB" stroke-width="1.8"/>
-            <text x="293" y="99" text-anchor="middle" font-family="monospace" font-size="9" fill="#0047AB">SHT45</text>
-            <rect x="274" y="146" width="38" height="34" rx="3" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.5"/>
-            <text x="293" y="167" text-anchor="middle" font-family="monospace" font-size="9" fill="#1A1A19">I2C</text>
-            <!-- Airflow Baffle Comparison -->
-            <rect x="372" y="44" width="208" height="192" rx="10" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.5"/>
-            <text x="390" y="74" font-family="monospace" font-size="11" fill="#575652">ENCLOSURE AIRFLOW</text>
-            <path d="M392 106 Q440 94 488 106 T560 106" fill="none" stroke="#0047AB" stroke-width="2"/>
-            <path d="M392 136 Q440 124 488 136 T560 136" fill="none" stroke="#0047AB" stroke-width="2" stroke-opacity="0.65"/>
-            <path d="M392 166 Q440 154 488 166 T560 166" fill="none" stroke="#0047AB" stroke-width="2" stroke-opacity="0.35"/>
-            <text x="390" y="206" font-family="monospace" font-size="11" fill="#1A1A19">DRIFT DELTA: -0.18°C</text>
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="64" y="44" width="276" height="192" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="2"/>
+            <circle cx="82" cy="62" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <circle cx="322" cy="62" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <circle cx="82" cy="218" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <circle cx="322" cy="218" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <rect x="112" y="88" width="76" height="76" rx="2" fill="#1F1E1B"/>
+            <text x="150" y="130" text-anchor="middle" font-family="monospace" font-size="11" fill="#FBF9F4">ESP32-S3</text>
+            <polyline points="188,112 228,112 246,94 274,94" fill="none" stroke="#B44C2E" stroke-width="2"/>
+            <polyline points="188,140 234,140 254,162 274,162" fill="none" stroke="#B44C2E" stroke-width="2"/>
+            <rect x="274" y="78" width="38" height="34" rx="2" fill="#B44C2E" fill-opacity="0.16" stroke="#B44C2E" stroke-width="1.8"/>
+            <text x="293" y="99" text-anchor="middle" font-family="monospace" font-size="9" fill="#B44C2E">SHT45</text>
+            <rect x="274" y="146" width="38" height="34" rx="2" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.5"/>
+            <text x="293" y="167" text-anchor="middle" font-family="monospace" font-size="9" fill="#1F1E1B">I2C</text>
+            <rect x="372" y="44" width="208" height="192" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="390" y="74" font-family="monospace" font-size="11" fill="#5C5850">ENCLOSURE AIRFLOW</text>
+            <path d="M392 106 Q440 94 488 106 T560 106" fill="none" stroke="#2F5233" stroke-width="2"/>
+            <path d="M392 136 Q440 124 488 136 T560 136" fill="none" stroke="#2F5233" stroke-width="2" stroke-opacity="0.65"/>
+            <path d="M392 166 Q440 154 488 166 T560 166" fill="none" stroke="#2F5233" stroke-width="2" stroke-opacity="0.35"/>
+            <text x="390" y="206" font-family="monospace" font-size="11" fill="#1F1E1B">DRIFT DELTA: -0.18°C</text>
           </svg>
         `,
         'soko': `
           <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-            <rect width="640" height="280" fill="#EFECE6"/>
-            <!-- Mobile Storefront Wireframe -->
-            <rect x="74" y="34" width="176" height="212" rx="14" fill="#FAF8F5" stroke="#1A1A19" stroke-width="2"/>
-            <rect x="92" y="56" width="140" height="24" rx="4" fill="#EFECE6"/>
-            <rect x="92" y="92" width="64" height="64" rx="4" fill="#0047AB" fill-opacity="0.14" stroke="#0047AB"/>
-            <rect x="168" y="92" width="64" height="64" rx="4" fill="#EFECE6" stroke="#1A1A19" stroke-opacity="0.25"/>
-            <rect x="92" y="172" width="140" height="32" rx="5" fill="#0047AB"/>
-            <text x="162" y="192" text-anchor="middle" font-family="monospace" font-size="11" fill="#FFFFFF">STK PUSH PAY</text>
-            <!-- Connection Arrow -->
-            <line x1="266" y1="140" x2="344" y2="140" stroke="#1A1A19" stroke-width="2" stroke-dasharray="5 5"/>
-            <polygon points="344,134 356,140 344,146" fill="#0047AB"/>
-            <!-- Settlement & Ledger Card -->
-            <rect x="372" y="52" width="204" height="176" rx="10" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.5"/>
-            <text x="392" y="82" font-family="monospace" font-size="11" fill="#575652">SOKO EDGE CHECKOUT</text>
-            <text x="392" y="114" font-family="monospace" font-size="20" font-weight="bold" fill="#1A1A19">PAYLOAD: 18 KB</text>
-            <text x="392" y="144" font-family="monospace" font-size="12" fill="#0047AB">✓ M-PESA WEBHOOK VERIFIED</text>
-            <text x="392" y="172" font-family="monospace" font-size="12" fill="#1A1A19">✓ SKU INVENTORY LOCKED</text>
-            <text x="392" y="200" font-family="monospace" font-size="11" fill="#575652">LATENCY: 340ms (3G MOBILE)</text>
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="74" y="34" width="176" height="212" rx="4" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="2"/>
+            <rect x="92" y="56" width="140" height="24" rx="2" fill="#E7E0D2"/>
+            <rect x="92" y="92" width="64" height="64" rx="2" fill="#B44C2E" fill-opacity="0.16" stroke="#B44C2E"/>
+            <rect x="168" y="92" width="64" height="64" rx="2" fill="#E7E0D2" stroke="#1F1E1B" stroke-opacity="0.3"/>
+            <rect x="92" y="172" width="140" height="32" rx="2" fill="#B44C2E" stroke="#1F1E1B" stroke-width="1.5"/>
+            <text x="162" y="192" text-anchor="middle" font-family="monospace" font-size="11" fill="#FBF9F4">STK PUSH PAY</text>
+            <line x1="266" y1="140" x2="344" y2="140" stroke="#1F1E1B" stroke-width="2" stroke-dasharray="5 5"/>
+            <polygon points="344,134 356,140 344,146" fill="#B44C2E"/>
+            <rect x="372" y="52" width="204" height="176" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="392" y="82" font-family="monospace" font-size="11" fill="#5C5850">SOKO EDGE CHECKOUT</text>
+            <text x="392" y="114" font-family="monospace" font-size="20" font-weight="bold" fill="#1F1E1B">PAYLOAD: 18 KB</text>
+            <text x="392" y="144" font-family="monospace" font-size="12" fill="#2F5233">✓ M-PESA WEBHOOK VERIFIED</text>
+            <text x="392" y="172" font-family="monospace" font-size="12" fill="#1F1E1B">✓ SKU INVENTORY LOCKED</text>
+            <text x="392" y="200" font-family="monospace" font-size="11" fill="#5C5850">LATENCY: 340ms (3G MOBILE)</text>
           </svg>
         `,
         'fundi': `
           <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-            <rect width="640" height="280" fill="#EFECE6"/>
-            <!-- Three Dispatch Nodes -->
-            <rect x="58" y="64" width="150" height="152" rx="8" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.8"/>
-            <text x="76" y="94" font-family="monospace" font-size="10" fill="#0047AB">01 // INTAKE</text>
-            <text x="76" y="122" font-family="serif" font-size="22" fill="#1A1A19">Diagnostic</text>
-            <text x="76" y="148" font-family="monospace" font-size="11" fill="#575652">Electrical / Plumbing</text>
-            <line x1="208" y1="140" x2="245" y2="140" stroke="#0047AB" stroke-width="2"/>
-            <rect x="245" y="64" width="150" height="152" rx="8" fill="#FAF8F5" stroke="#0047AB" stroke-width="2"/>
-            <text x="263" y="94" font-family="monospace" font-size="10" fill="#0047AB">02 // TRUST</text>
-            <text x="263" y="122" font-family="serif" font-size="22" fill="#1A1A19">Vetted Fundi</text>
-            <text x="263" y="148" font-family="monospace" font-size="11" fill="#575652">ID + Trade Verified</text>
-            <line x1="395" y1="140" x2="432" y2="140" stroke="#0047AB" stroke-width="2"/>
-            <rect x="432" y="64" width="150" height="152" rx="8" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.8"/>
-            <text x="450" y="94" font-family="monospace" font-size="10" fill="#0047AB">03 // SIGN-OFF</text>
-            <text x="450" y="122" font-family="serif" font-size="22" fill="#1A1A19">Milestone</text>
-            <text x="450" y="148" font-family="monospace" font-size="11" fill="#575652">Escrow Release</text>
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="58" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="76" y="94" font-family="monospace" font-size="10" fill="#B44C2E">01 // INTAKE</text>
+            <text x="76" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Diagnostic</text>
+            <text x="76" y="148" font-family="monospace" font-size="11" fill="#5C5850">Electrical / Plumbing</text>
+            <line x1="208" y1="140" x2="245" y2="140" stroke="#B44C2E" stroke-width="2"/>
+            <rect x="245" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#B44C2E" stroke-width="2.2"/>
+            <text x="263" y="94" font-family="monospace" font-size="10" fill="#B44C2E">02 // TRUST</text>
+            <text x="263" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Vetted Fundi</text>
+            <text x="263" y="148" font-family="monospace" font-size="11" fill="#5C5850">ID + Trade Verified</text>
+            <line x1="395" y1="140" x2="432" y2="140" stroke="#B44C2E" stroke-width="2"/>
+            <rect x="432" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="450" y="94" font-family="monospace" font-size="10" fill="#2F5233">03 // SIGN-OFF</text>
+            <text x="450" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Milestone</text>
+            <text x="450" y="148" font-family="monospace" font-size="11" fill="#5C5850">Escrow Release</text>
           </svg>
         `,
         'editorial': `
           <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-            <rect width="640" height="280" fill="#EFECE6"/>
-            <rect x="64" y="42" width="512" height="196" rx="8" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.5"/>
-            <line x1="64" y1="84" x2="576" y2="84" stroke="#1A1A19" stroke-opacity="0.16"/>
-            <text x="88" y="68" font-family="monospace" font-size="11" fill="#0047AB">FIELD NOTE // ARCHITECTURAL TYPOGRAPHY &amp; SIGNAL</text>
-            <text x="88" y="142" font-family="serif" font-size="42" fill="#1A1A19">Clarity over visual noise.</text>
-            <line x1="88" y1="168" x2="440" y2="168" stroke="#1A1A19" stroke-opacity="0.25" stroke-width="2"/>
-            <line x1="88" y1="188" x2="360" y2="188" stroke="#1A1A19" stroke-opacity="0.18" stroke-width="2"/>
-            <rect x="470" y="158" width="82" height="44" rx="4" fill="#0047AB"/>
-            <text x="511" y="184" text-anchor="middle" font-family="monospace" font-size="11" fill="#FFFFFF">1 ACCENT</text>
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="64" y="42" width="512" height="196" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <line x1="64" y1="84" x2="576" y2="84" stroke="#1F1E1B" stroke-opacity="0.2"/>
+            <text x="88" y="68" font-family="monospace" font-size="11" fill="#B44C2E">FIELD NOTE // ARCHITECTURAL TYPOGRAPHY &amp; SIGNAL</text>
+            <text x="88" y="142" font-family="serif" font-size="38" fill="#1F1E1B">Clarity over visual noise.</text>
+            <line x1="88" y1="168" x2="440" y2="168" stroke="#1F1E1B" stroke-opacity="0.28" stroke-width="2"/>
+            <line x1="88" y1="188" x2="360" y2="188" stroke="#1F1E1B" stroke-opacity="0.2" stroke-width="2"/>
+            <rect x="470" y="158" width="82" height="44" rx="2" fill="#B44C2E" stroke="#1F1E1B" stroke-width="1.5"/>
+            <text x="511" y="184" text-anchor="middle" font-family="monospace" font-size="11" fill="#FBF9F4">1 STAMP</text>
           </svg>
         `
       };
@@ -1136,7 +1168,7 @@
       `;
     }
 
-    // Default seed entries highlighting Soko, Silo Watch, Fundi, IoT & Personal Projects
+    // Default seed entries highlighting Silo Watch, Soko, Fundi, IoT & Personal Projects
     const SEED_ENTRIES = [
       {
         id: 'seed-silo-watch',
@@ -1149,11 +1181,23 @@
         date: '2026-11-28',
         flagship: true,
         summary: 'End-to-end IoT monitoring platform turning continuous silo temperature and relative humidity probe telemetry into calm, high-contrast operator alerts.',
-        body: 'Bulk grain preservation depends on catching localized moisture migration and thermal drift early—before mold or insect activity escalates.\n\nSilo Watch pairs multi-depth digital probe nodes over LoRaWAN with an editorial, low-noise operator console where healthy bins stay visually quiet and threshold breaches surface with immediate remediation steps.',
+        body: '## Problem & Field Context\nBulk grain preservation depends on catching localized moisture migration and thermal drift early—before mold or insect activity escalates.\n\n## System Architecture\n**Silo Watch** pairs multi-depth digital probe nodes over `LoRaWAN` with an editorial, low-noise operator console where healthy bins stay visually quiet and threshold breaches surface with immediate remediation steps.\n\n- Multi-point probe cable assembly calibrated against reference hygrometers\n- Compact `14-byte` binary uplink frames for multi-year battery autonomy\n- Equilibrium moisture content (EMC) alert thresholds tailored per grain type',
+        specs: [
+          { key: 'MCU & Radio', value: 'ESP32-S3 + SX1262 LoRaWAN' },
+          { key: 'Sensors', value: 'Multi-point DS18B20 + SHT45' },
+          { key: 'Power Architecture', value: '3.6V Li-SOCl2 + Solar Trickle' },
+          { key: 'Payload Interval', value: '15 min (14-byte binary frame)' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
         milestones: [
           'Multi-depth temperature and equilibrium moisture tracking across storage bins',
           'Low-power LoRaWAN uplink packets with solar battery health telemetry',
           'Field-readable operator layout tested on bright mobile screens'
+        ],
+        changelog: [
+          { date: '2026-11-28', note: 'Added equilibrium moisture spoilage threshold alerts to operator view.' },
+          { date: '2026-10-14', note: 'Completed multi-point probe calibration inspired by NCPB silo instrumentation.' }
         ],
         tags: ['iot', 'silo-watch', 'lorawan', 'telemetry', 'agri-tech']
       },
@@ -1168,11 +1212,22 @@
         date: '2026-11-18',
         flagship: true,
         summary: 'Commerce storefront and order infrastructure built for East African retailers, pairing instant catalog search with M-Pesa STK Push and card settlement.',
-        body: 'Soko was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\nBy keeping initial payloads under 20 KB, structuring SKU variants cleanly, and making mobile money prompts feel native rather than bolted on, merchants saw faster cart completion and fewer support tickets.',
+        body: '## Engineering for Variable Mobile Networks\nSoko was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops',
+        specs: [
+          { key: 'Initial Payload', value: '< 18 KB Gzipped' },
+          { key: 'Payment Rails', value: 'M-Pesa Daraja STK Push + Card' },
+          { key: 'Target Network', value: '3G / High-Latency Mobile' },
+          { key: 'Reconciliation', value: 'Idempotent Webhook Ledger' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
         milestones: [
           'Two-step mobile checkout flow with real-time STK status feedback',
           'Multi-attribute SKU variant matrix and instant collection filters',
           'Merchant order reconciliation and dispatch status tracking'
+        ],
+        changelog: [
+          { date: '2026-11-18', note: 'Shipped real-time STK Push callback polling and receipt ledger.' }
         ],
         tags: ['soko', 'commerce', 'payments', 'm-pesa', 'case-study']
       },
@@ -1187,11 +1242,22 @@
         date: '2026-09-14',
         flagship: true,
         summary: 'Structured booking and verification workflow connecting property managers and homeowners with vetted electrical, plumbing, and repair technicians.',
-        body: 'Finding reliable tradespeople often involves guesswork around credentials, arrival windows, and fair pricing.\n\nFundi breaks job intake into clear diagnostic categories, displays verified trade badges upfront, and structures work around transparent quotes and milestone sign-off.',
+        body: '## Solving Trust & Scope Ambiguity\nFinding reliable tradespeople often involves guesswork around credentials, arrival windows, and fair pricing.\n\n## Three-Node Dispatch Workflow\n- **01 Diagnostic Intake:** Structured fault checklists capture breaker/pipe symptoms before dispatch\n- **02 Vetted Technician Match:** Surfaces verified trade certifications and live arrival windows\n- **03 Milestone Sign-Off:** Ties payment release to photo-verified completion checklists',
+        specs: [
+          { key: 'Core Workflow', value: 'Intake -> Verification -> Sign-Off' },
+          { key: 'Trade Verticals', value: 'Electrical, Plumbing & HVAC' },
+          { key: 'Client Personas', value: 'Property Managers & Homeowners' },
+          { key: 'Status', value: 'Interactive Pilot Prototype' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
         milestones: [
           'Guided trade category intake with upfront scope expectations',
           'Technician verification profiles and availability windows',
           'Milestone completion flow built for property managers and clients'
+        ],
+        changelog: [
+          { date: '2026-09-14', note: 'Completed 3-node dispatch prototype and electrical fault intake tree.' }
         ],
         tags: ['fundi', 'marketplace', 'trades', 'booking', 'prototype']
       },
@@ -1206,10 +1272,21 @@
         date: '2026-12-01',
         flagship: false,
         summary: 'Bench experiments comparing radiation shields, SHT45 sensor isolation from MCU heat, and deep-sleep logging intervals before field deployment.',
-        body: 'Direct sunlight or warm MCU regulators skew ambient readings quickly if sensors sit flush on the same thermal plane.\n\nLogging raw vs. baffled runs side by side over 24 hours made it obvious where PCB thermal slots and louvred airflow vents matter most before any node leaves the bench.',
+        body: '## Thermal Isolation Findings\nDirect sunlight or warm MCU regulators skew ambient readings quickly if sensors sit flush on the same thermal plane.\n\n```cpp\n// Deep sleep telemetry cycle (ESP32-S3 + SHT45)\nvoid enterDeepSleep(uint32_t seconds) {\n  esp_sleep_enable_timer_wakeup(seconds * 1000000ULL);\n  esp_deep_sleep_start();\n}\n```\n\nLogging raw vs. baffled runs side by side over 24 hours reduced self-heating drift by `-0.18°C` when paired with PCB thermal routing slots.',
+        specs: [
+          { key: 'Microcontroller', value: 'ESP32-S3 (Deep Sleep 18 µA)' },
+          { key: 'Sensor Bus', value: 'SHT45 over I2C (400 kHz)' },
+          { key: 'Thermal Drift Delta', value: '-0.18°C with PCB isolation slot' },
+          { key: 'Logging Interval', value: '60s bench / 900s field' }
+        ],
+        repoUrl: '',
+        demoUrl: '',
         milestones: [
           'Side-by-side 24-hour thermal drift comparison log (-0.18°C delta)',
           'Updated PCB thermal isolation slot checklist for field enclosures'
+        ],
+        changelog: [
+          { date: '2026-12-01', note: 'Verified louvred radiation shield airflow across 24-hour bench run.' }
         ],
         tags: ['iot', 'esp32', 'sensors', 'bench-log', 'hardware']
       },
@@ -1224,16 +1301,20 @@
         date: '2026-11-25',
         flagship: false,
         summary: 'Field notes on using strong typographic hierarchy, hairline rules, and restrained signal color so IoT operators and readers can scan without fatigue.',
-        body: 'When software tries to highlight everything at once with saturated cards, badges, and floating widgets, nothing stands out.\n\nIn both IoT monitoring tools and commerce products, starting with generous paper ground, crisp display contrast, and a single high-contrast cobalt accent keeps attention anchored on what actually needs a decision.',
+        body: '## Designing for Operator Focus\nWhen software tries to highlight everything at once with saturated cards, badges, and floating widgets, nothing stands out.\n\n- Use a warm, low-glare paper ground (`#F7F5F0`) for extended reading comfort\n- Reserve high-contrast cobalt (`#0047AB`) strictly for primary actions and active states\n- Pair editorial serif headlines with tabular monospace metrics so numbers align vertically',
+        specs: [],
+        repoUrl: '',
+        demoUrl: '',
         milestones: [
           'Three-plane depth layering: watermark, hairline ground, elevated cards',
           'Tabular monospace metadata for scannable telemetry and dates'
         ],
+        changelog: [],
         tags: ['design-notes', 'typography', 'editorial', 'ui-architecture']
       },
       {
         id: 'seed-lab-local-archive',
-        title: 'Personal Project Lab: Zero-Backend JSON Notebook & CLI Sync',
+        title: 'Personal Project Lab: Zero-Backend JSON Notebook & GitHub Sync',
         section: 'projects',
         category: 'Personal Projects',
         visualPreset: 'editorial',
@@ -1241,16 +1322,27 @@
         status: 'In Progress',
         date: '2026-10-19',
         flagship: false,
-        summary: 'A personal experiment keeping project logs, IoT schematics, and shipping notes fast in localStorage with clean JSON snapshots for versioned backups.',
-        body: 'I wanted a personal hub where adding a project update or hardware log takes thirty seconds—no database migrations, no login friction, and full portability via plain JSON.\n\nEvery entry supports custom cover uploads or built-in architectural SVG diagrams so hardware builds stay visually distinct.',
+        summary: 'A personal experiment keeping project logs, IoT schematics, and shipping notes fast in localStorage with clean entries.json snapshots for GitHub Pages.',
+        body: '## Local-First Publishing Workflow\nI wanted a personal hub where adding a project update or hardware log takes thirty seconds—no database migrations, no login friction, and full portability via plain JSON.\n\n- Instant browser CRUD backed by `localStorage`\n- Automatic `./entries.json` fetch when hosted on GitHub Pages\n- Built-in client-side `<canvas>` compression for hardware photos',
+        specs: [
+          { key: 'Storage Layer', value: 'localStorage + static entries.json' },
+          { key: 'Hosting Target', value: 'GitHub Pages (Zero Backend)' },
+          { key: 'Media Pipeline', value: 'HTML5 Canvas Auto-Compression' }
+        ],
+        repoUrl: '',
+        demoUrl: '',
         milestones: [
           'Instant browser CRUD backed by localStorage',
-          'One-click JSON export and merge-safe import flow'
+          'One-click entries.json export and copy for GitHub Pages'
+        ],
+        changelog: [
+          { date: '2026-12-04', note: 'Added GitHub Pages deployment checklist and automatic ./entries.json sync.' }
         ],
         tags: ['personal-project', 'lab-log', 'local-first', 'json']
       }
     ];
 
+    // Current application state
     let state = {
       entries: [],
       activeView: 'all',
@@ -1260,57 +1352,16 @@
       pendingConfirmCallback: null
     };
 
-    // Upgrade seed entries with structured IoT/system specs and initial build logs
-    SEED_ENTRIES.forEach(entry => {
-      if (entry.id === 'seed-silo-watch') {
-        entry.specs = [
-          { key: 'MCU & Radio', value: 'ESP32-S3 + SX1262 LoRaWAN' },
-          { key: 'Probe Sensors', value: 'Multi-depth DS18B20 + SHT45 RH' },
-          { key: 'Power Architecture', value: '3.7V LiFePO4 + 6W Solar Panel' },
-          { key: 'Uplink Interval', value: '15 min nominal / 2 min alert' }
-        ];
-        entry.changelog = [
-          { date: '2026-11-28', note: 'Deployed equilibrium moisture content (EMC) spoilage alert threshold model.' },
-          { date: '2026-10-14', note: 'Completed 30-day battery voltage & LoRa packet delivery benchmark.' }
-        ];
-      } else if (entry.id === 'seed-soko') {
-        entry.specs = [
-          { key: 'Initial Payload', value: '18.4 KB Gzipped Critical Path' },
-          { key: 'Payment Rails', value: 'M-Pesa Daraja STK Push + Card' },
-          { key: 'Target Network', value: 'Sub-400ms TTI on 3G Mobile' },
-          { key: 'Architecture', value: 'Edge-cached Catalog + Webhook Queue' }
-        ];
-        entry.changelog = [
-          { date: '2026-11-18', note: 'Shipped idempotent STK Push callback reconciliation and receipt SMS.' }
-        ];
-      } else if (entry.id === 'seed-fundi') {
-        entry.specs = [
-          { key: 'Core Workflow', value: '3-Stage Diagnostic → Quote → Escrow' },
-          { key: 'Trust Layer', value: 'National ID + Trade Certification Check' },
-          { key: 'Target Users', value: 'Residential Estates & Facility Leads' }
-        ];
-        entry.changelog = [
-          { date: '2026-09-14', note: 'Completed Nairobi pilot with 18 vetted electrical and plumbing technicians.' }
-        ];
-      } else if (entry.id === 'seed-hardware-sensor-bench') {
-        entry.specs = [
-          { key: 'Microcontroller', value: 'ESP32-S3 (18µA Deep Sleep)' },
-          { key: 'Reference Sensor', value: 'Sensirion SHT45 (±0.1°C accuracy)' },
-          { key: 'Thermal Isolation', value: '2.2mm milled PCB air-gap slot' },
-          { key: 'Enclosure', value: 'ASA UV-stabilized Stevenson screen' }
-        ];
-        entry.changelog = [
-          { date: '2026-12-01', note: 'Verified -0.18°C self-heating reduction after adding PCB isolation slot.' }
-        ];
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
+    // Initialize app on load
+    document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('footerYear').textContent = new Date().getFullYear();
       loadPortrait();
       loadEntries();
       applyHashRouting();
       renderAll();
+
+      // Automatically fetch ./entries.json when hosted on GitHub Pages or a web server
+      await syncRemoteEntriesJson();
 
       window.addEventListener('hashchange', applyHashRouting);
 
@@ -1318,36 +1369,45 @@
         if (e.key === 'Escape') {
           closeReader();
           closeComposer();
+          closeDeployModal();
           closeConfirmModal();
         }
       });
     });
 
     // =========================================================
-    // AUTOMATIC IMAGE COMPRESSION (CANVAS DOWNSCALER)
+    // CLIENT-SIDE IMAGE COMPRESSION & PORTRAIT MANAGEMENT
     // =========================================================
-    function compressImageFile(file, maxWidth = 1100, quality = 0.82) {
+    function compressImageFile(file, maxDimension = 1200, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Failed to read image file.'));
+        reader.onerror = () => reject(new Error('Failed to read image file'));
         reader.onload = (e) => {
           const img = new Image();
-          img.onerror = () => reject(new Error('Invalid image file.'));
+          img.onerror = () => reject(new Error('Invalid image file'));
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const targetW = Math.round(img.width * scale);
-            const targetH = Math.round(img.height * scale);
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDimension || height > maxDimension) {
+              if (width >= height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
 
             const canvas = document.createElement('canvas');
-            canvas.width = targetW;
-            canvas.height = targetH;
+            canvas.width = width;
+            canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, targetW, targetH);
-            ctx.drawImage(img, 0, 0, targetW, targetH);
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
 
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve(compressedDataUrl);
+            resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.src = e.target.result;
         };
@@ -1355,16 +1415,14 @@
       });
     }
 
-    // =========================================================
-    // AUTHOR PORTRAIT MANAGEMENT
-    // =========================================================
     function loadPortrait() {
-      const img = document.getElementById('authorPortraitImg');
+      const imgEl = document.getElementById('authorPortraitImg');
+      if (!imgEl) return;
       try {
         const saved = localStorage.getItem(PORTRAIT_STORAGE_KEY);
-        img.src = saved || DEFAULT_PORTRAIT_SVG;
-      } catch (e) {
-        img.src = DEFAULT_PORTRAIT_SVG;
+        imgEl.src = saved || DEFAULT_PORTRAIT_SVG;
+      } catch (err) {
+        imgEl.src = DEFAULT_PORTRAIT_SVG;
       }
     }
 
@@ -1387,6 +1445,107 @@
       try { localStorage.removeItem(PORTRAIT_STORAGE_KEY); } catch (e) {}
       document.getElementById('authorPortraitImg').src = DEFAULT_PORTRAIT_SVG;
       showStatusBanner('Portrait reset to default editorial studio frame.');
+    }
+
+    // =========================================================
+    // GITHUB PAGES ./entries.json LOADER & DEPLOYMENT MODAL
+    // =========================================================
+    function buildEntriesJsonString() {
+      const payload = {
+        schemaVersion: 1,
+        updatedAt: new Date().toISOString(),
+        author: 'Sebastian Nzioka',
+        entries: state.entries
+      };
+      return JSON.stringify(payload, null, 2);
+    }
+
+    async function syncRemoteEntriesJson() {
+      if (window.location.protocol === 'file:') return;
+      try {
+        const res = await fetch(`./entries.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const parsed = await res.json();
+        const remoteList = Array.isArray(parsed)
+          ? parsed
+          : (Array.isArray(parsed.entries) ? parsed.entries : null);
+
+        if (!remoteList || remoteList.length === 0) return;
+
+        // Merge remote entries with any local-only drafts so neither is lost
+        const localById = new Map(state.entries.map(e => [e.id, e]));
+        remoteList.forEach(remoteItem => {
+          if (remoteItem && remoteItem.id && remoteItem.title) {
+            localById.set(remoteItem.id, remoteItem);
+          }
+        });
+
+        state.entries = Array.from(localById.values());
+        persistEntries();
+        applyHashRouting();
+        renderAll();
+      } catch (err) {
+        // Silently ignore when ./entries.json does not exist yet
+      }
+    }
+
+    function openDeployModal() {
+      const jsonStr = buildEntriesJsonString();
+      document.getElementById('deployEntryCount').textContent = state.entries.length;
+      document.getElementById('deployJsonPreview').value = jsonStr;
+      document.getElementById('deployModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDeployModal() {
+      document.getElementById('deployModal').classList.add('hidden');
+      if (
+        document.getElementById('readerModal').classList.contains('hidden') &&
+        document.getElementById('composerModal').classList.contains('hidden') &&
+        document.getElementById('confirmModal').classList.contains('hidden')
+      ) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function copyEntriesJsonPayload() {
+      const jsonStr = buildEntriesJsonString();
+      const previewEl = document.getElementById('deployJsonPreview');
+      previewEl.value = jsonStr;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr)
+          .then(() => {
+            showStatusBanner(`Copied entries.json (${state.entries.length} entries) to clipboard—paste it into your GitHub repository.`);
+          })
+          .catch(() => {
+            previewEl.select();
+            document.execCommand('copy');
+            showStatusBanner('Copied entries.json payload to clipboard.');
+          });
+      } else {
+        previewEl.select();
+        document.execCommand('copy');
+        showStatusBanner('Copied entries.json payload to clipboard.');
+      }
+    }
+
+    function downloadEntriesJsonFile() {
+      try {
+        const jsonStr = buildEntriesJsonString();
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'entries.json';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showStatusBanner('Downloaded entries.json—commit it to the root of your GitHub Pages repository.');
+      } catch (err) {
+        showStatusBanner('Could not download entries.json in this browser environment.');
+      }
     }
 
     // =========================================================
@@ -1438,31 +1597,26 @@
 
       document.querySelectorAll('.view-tab').forEach(btn => {
         const isSelected = btn.dataset.view === view;
-        btn.classList.toggle('bg-ink', isSelected);
-        btn.classList.toggle('text-paper', isSelected);
+        btn.classList.toggle('bg-stoneSurface', isSelected);
+        btn.classList.toggle('text-ink', isSelected);
         btn.classList.toggle('text-inkMuted', !isSelected);
       });
 
-      const watermark = document.getElementById('watermarkLabel');
       const heroPosterTitle = document.getElementById('heroPosterTitle');
       const heroSubheading = document.getElementById('heroSubheading');
 
       if (view === 'blog') {
-        watermark.textContent = 'JOURNAL';
-        heroPosterTitle.innerHTML = '<div class="pl-6 sm:pl-14">FIELD</div><div>NOTES &amp;</div><div class="pl-8 sm:pl-16 text-cobalt">ESSAYS</div>';
-        heroSubheading.textContent = 'Essays, architectural trade-offs, and honest notes on shipping software and IoT products.';
+        heroPosterTitle.textContent = 'Journal & Field Notes';
+        heroSubheading.textContent = 'Essays, architectural trade-offs, and honest notes on shipping software and IoT hardware.';
       } else if (view === 'portfolio') {
-        watermark.textContent = 'PORTFOLIO';
-        heroPosterTitle.innerHTML = '<div class="pl-6 sm:pl-14">SILO WATCH</div><div>SOKO &amp;</div><div class="pl-8 sm:pl-16 text-cobalt">FUNDI</div>';
-        heroSubheading.textContent = 'Selected IoT telemetry systems and product architectures across agriculture, commerce, and skilled trades.';
+        heroPosterTitle.textContent = 'Portfolio & IoT Systems';
+        heroSubheading.textContent = 'Selected IoT telemetry systems and product builds across agriculture, commerce, and skilled trades.';
       } else if (view === 'projects') {
-        watermark.textContent = 'LAB LOGS';
-        heroPosterTitle.innerHTML = '<div class="pl-6 sm:pl-14">IOT BENCH</div><div>&amp; SIDE</div><div class="pl-8 sm:pl-16 text-cobalt">BUILDS</div>';
+        heroPosterTitle.textContent = 'Personal Projects & Workbench Logs';
         heroSubheading.textContent = 'Hardware experiments, sensor calibration bench tests, and personal tooling updates.';
       } else {
-        watermark.textContent = 'ARCHIVE';
-        heroPosterTitle.innerHTML = '<div class="pl-6 sm:pl-14">SEBASTIAN</div><div>NZIOKA</div><div class="pl-8 sm:pl-16 text-cobalt">IOT &amp; LAB</div>';
-        heroSubheading.textContent = 'Living notebook combining long-form field notes, portfolio case studies (Soko, Silo Watch, and Fundi), and IoT hardware bench logs.';
+        heroPosterTitle.textContent = 'Sebastian Nzioka — Notes on control systems, IoT hardware, and software.';
+        heroSubheading.innerHTML = 'I write field notes from building embedded telemetry tools and software—including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">Soko</strong>, and <strong class="font-medium text-ink">Fundi</strong>—alongside hardware bench logs from my workbench.';
       }
 
       renderFeed();
@@ -1474,11 +1628,10 @@
 
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const isActive = btn.dataset.category === category;
-        btn.classList.toggle('bg-cobalt', isActive);
+        btn.classList.toggle('bg-ink', isActive);
         btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('hairline-all', !isActive);
-        btn.classList.toggle('bg-paperLight', !isActive);
-        btn.classList.toggle('text-ink', !isActive);
+        btn.classList.toggle('bg-stoneSurface', !isActive);
+        btn.classList.toggle('text-inkMuted', !isActive);
       });
 
       renderFeed();
@@ -1601,32 +1754,24 @@
         const updateCount = (entry.changelog || []).length;
 
         return `
-          <article class="editorial-card rounded-xl overflow-hidden flex flex-col justify-between">
+          <article class="editorial-card rounded-lg overflow-hidden flex flex-col justify-between">
             <div>
               <!-- Respective IoT / System Cover Illustration -->
               <div onclick="openReader('${escapeAttr(entry.id)}')" class="cursor-pointer">
-                ${renderEntryMediaHtml(entry, 'h-44')}
+                ${renderEntryMediaHtml(entry, 'h-40')}
               </div>
 
-              <div class="p-6 pb-4">
+              <div class="p-5 pb-4">
                 <!-- Top Metadata Row -->
-                <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 hairline-b tabular-mono text-[11px]">
-                  <span class="uppercase tracking-wider text-cobalt font-medium">${escapeHtml(entry.category)}</span>
-                  <span class="text-inkMuted">${escapeHtml(entry.date || '')} &bull; ${readMins}m</span>
-                </div>
-
-                <!-- Status & Changelog Count Pills -->
-                <div class="flex flex-wrap items-center gap-1.5 mb-3">
-                  <span class="inline-block px-2.5 py-0.5 rounded bg-stoneSurface hairline-all tabular-mono text-[11px] uppercase tracking-wider text-ink">
-                    ${escapeHtml(entry.status || sectionLabel(entry.section))}
-                  </span>
-                  ${updateCount > 0 ? `<span class="inline-block px-2 py-0.5 rounded bg-paperLight hairline-all tabular-mono text-[10px] uppercase text-cobalt">${updateCount} ${updateCount === 1 ? 'log' : 'logs'}</span>` : ''}
+                <div class="flex items-center justify-between gap-2 mb-2.5 tabular-mono text-xs text-inkMuted">
+                  <span>${escapeHtml(entry.category)}</span>
+                  <span>${escapeHtml(entry.date || '')} &bull; ${readMins} min</span>
                 </div>
 
                 <!-- Title & Summary -->
                 <h3
                   onclick="openReader('${escapeAttr(entry.id)}')"
-                  class="font-serif text-3xl text-ink hover:text-cobalt transition-colors leading-tight mb-2.5 cursor-pointer"
+                  class="text-lg font-semibold text-ink hover:text-cobalt transition-colors leading-snug mb-2 cursor-pointer"
                 >
                   ${escapeHtml(entry.title)}
                 </h3>
@@ -1637,17 +1782,21 @@
             </div>
 
             <!-- Footer Tags & Actions -->
-            <div class="px-6 pb-6 pt-4 hairline-t">
-              <div class="flex flex-wrap gap-1.5 mb-4">
+            <div class="px-5 pb-5 pt-3 hairline-t">
+              <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                <span class="px-2 py-0.5 rounded bg-paperLight hairline-all tabular-mono text-[11px] text-ink">
+                  ${escapeHtml(entry.status || sectionLabel(entry.section))}
+                </span>
+                ${updateCount > 0 ? `<span class="px-2 py-0.5 rounded bg-paperLight hairline-all tabular-mono text-[11px] text-cobalt">${updateCount} ${updateCount === 1 ? 'update' : 'updates'}</span>` : ''}
                 ${tagsHtml}
               </div>
-              <div class="flex items-center justify-between gap-2 tabular-mono text-xs">
+              <div class="flex items-center justify-between gap-2 text-xs">
                 <button
                   type="button"
                   onclick="openReader('${escapeAttr(entry.id)}')"
                   class="text-cobalt hover:underline font-medium cursor-pointer"
                 >
-                  Read Entry &rarr;
+                  Read entry &rarr;
                 </button>
                 <div class="flex items-center gap-3">
                   <button
@@ -1706,7 +1855,6 @@
 
       segments.forEach((seg, index) => {
         if (index % 2 === 1) {
-          // Fenced code block
           const cleanCode = seg.replace(/^\n+|\n+$/g, '');
           html += `<pre><code>${escapeHtml(cleanCode)}</code></pre>`;
           return;
@@ -1934,7 +2082,11 @@
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       document.getElementById('readerModal').classList.add('hidden');
-      if (document.getElementById('composerModal').classList.contains('hidden')) {
+      if (
+        document.getElementById('composerModal').classList.contains('hidden') &&
+        document.getElementById('deployModal').classList.contains('hidden') &&
+        document.getElementById('confirmModal').classList.contains('hidden')
+      ) {
         document.body.style.overflow = '';
       }
     }
@@ -2021,7 +2173,11 @@
 
     function closeComposer() {
       document.getElementById('composerModal').classList.add('hidden');
-      if (document.getElementById('readerModal').classList.contains('hidden')) {
+      if (
+        document.getElementById('readerModal').classList.contains('hidden') &&
+        document.getElementById('deployModal').classList.contains('hidden') &&
+        document.getElementById('confirmModal').classList.contains('hidden')
+      ) {
         document.body.style.overflow = '';
       }
     }
@@ -2155,7 +2311,11 @@
     function closeConfirmModal() {
       document.getElementById('confirmModal').classList.add('hidden');
       state.pendingConfirmCallback = null;
-      if (document.getElementById('readerModal').classList.contains('hidden') && document.getElementById('composerModal').classList.contains('hidden')) {
+      if (
+        document.getElementById('readerModal').classList.contains('hidden') &&
+        document.getElementById('composerModal').classList.contains('hidden') &&
+        document.getElementById('deployModal').classList.contains('hidden')
+      ) {
         document.body.style.overflow = '';
       }
     }
