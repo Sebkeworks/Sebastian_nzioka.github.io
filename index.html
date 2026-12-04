@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sebastian Nzioka — Blog, Portfolio &amp; IoT Lab Hub</title>
-  <meta name="description" content="Editorial journal, portfolio case studies (Soko, Silo Watch, Fundi), and IoT/hardware lab logs by Sebastian Nzioka." />
+  <meta name="description" content="Editorial journal, portfolio case studies (Silo Watch, SmartTemp Thermal Control, SokoLite, FundiGrid), and IoT/hardware lab logs by Sebastian Nzioka." />
 
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -258,7 +258,7 @@
             </h1>
 
             <p id="heroSubheading" class="text-base text-inkMuted leading-relaxed mb-4">
-              I&rsquo;m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software&mdash;including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">Soko</strong>, and <strong class="font-medium text-ink">Fundi</strong>.
+              I&rsquo;m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software&mdash;including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>.
             </p>
 
             <p class="text-sm text-inkMuted leading-relaxed mb-5">
@@ -306,10 +306,10 @@
           </div>
         </div>
 
-        <!-- Flagship Portfolio Trio Quick-Bar (Silo Watch, Soko, Fundi) -->
+        <!-- Flagship Portfolio Trio Quick-Bar (Silo Watch, SmartTemp, SokoLite) -->
         <div class="pt-8 hairline-t">
           <div class="flex items-center justify-between gap-4 mb-4">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Featured Projects</h2>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Featured Engineering &amp; Software</h2>
             <button
               type="button"
               onclick="switchView('portfolio')"
@@ -646,23 +646,22 @@
         <!-- Header -->
         <div class="flex items-center justify-between gap-4 pb-5 mb-7 hairline-b">
           <div>
-            <span class="tabular-mono text-xs uppercase tracking-widest text-cobalt block mb-1">Studio Publisher</span>
-            <h2 id="composerHeading" class="font-serif text-3xl sm:text-5xl text-ink leading-none">New Entry / Update</h2>
-          </div>
-          <button
-            type="button"
-            onclick="closeComposer()"
-            class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-ink hover:text-paper tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
-          >
-            Cancel [ESC]
-          </button>
-        </div>
-
+            <label for="entryVisualPresetInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              IoT / System Diagram Preset
+            </label>
+            <select
+              id="entryVisualPresetInput"
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+            >
+              <option value="auto">Auto-Detect from Title/Tags</option>
+              <option value="silo-watch">Silo Watch — Grain Probe &amp; Telemetry</option>
+              <option value="temp-control">SmartTemp — ESP32 PWM Fan Closed-Loop</option>
+              <option value="sensor-bench">ESP32-S3 — PCB &amp; Sensor Airflow</option>
+              <option value="soko">SokoLite — Mobile STK Checkout &amp; Ledger</option>
         <form id="entryForm" onsubmit="saveEntryFromForm(event)" class="space-y-5">
           <input type="hidden" id="entryIdInput" />
           <input type="hidden" id="entryCustomImageInput" />
 
-          <!-- Title -->
           <div>
             <label for="entryTitleInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
               Title *
@@ -720,9 +719,10 @@
               >
                 <option value="auto">Auto-Detect from Title/Tags</option>
                 <option value="silo-watch">Silo Watch — Grain Probe &amp; Telemetry</option>
+                <option value="temp-control">SmartTemp — ESP32 PWM Fan Closed-Loop</option>
                 <option value="sensor-bench">ESP32-S3 — PCB &amp; Sensor Airflow</option>
-                <option value="soko">Soko — Mobile STK Checkout &amp; Ledger</option>
-                <option value="fundi">Fundi — 3-Node Trades Dispatch</option>
+                <option value="soko">SokoLite — Mobile STK Checkout &amp; Ledger</option>
+                <option value="fundi">FundiGrid — 3-Node Trades Dispatch</option>
                 <option value="editorial">Editorial — Field Note Typography</option>
               </select>
             </div>
@@ -1009,7 +1009,7 @@
        APPLICATION STATE, BESPOKE IOT VISUALS & LOGIC
   ========================================================== -->
   <script>
-    const STORAGE_KEY = 'sn_studio_hub_entries_v2';
+    const STORAGE_KEY = 'sn_studio_hub_entries_v3';
     const PORTRAIT_STORAGE_KEY = 'sn_studio_author_portrait_v1';
 
     // Default clean studio portrait placeholder (crisp white backdrop, editorial contrast)
@@ -1063,6 +1063,37 @@
             <text x="302" y="208" font-family="monospace" font-size="10" fill="#2F5233">STATUS: NOMINAL // SPOILAGE RISK LOW</text>
           </svg>
         `,
+        'temp-control': `
+          <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#F4F4F5"/>
+            <g stroke="#171717" stroke-opacity="0.07" stroke-width="1">
+              <line x1="0" y1="56" x2="640" y2="56"/><line x1="0" y1="112" x2="640" y2="112"/>
+              <line x1="0" y1="168" x2="640" y2="168"/><line x1="0" y1="224" x2="640" y2="224"/>
+            </g>
+            <!-- DHT22 Sensor Block -->
+            <rect x="44" y="64" width="112" height="72" rx="4" fill="#FFFFFF" stroke="#171717" stroke-width="1.6"/>
+            <text x="100" y="92" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#1D4ED8">DHT22</text>
+            <text x="100" y="114" text-anchor="middle" font-family="monospace" font-size="10" fill="#525252">TEMP &amp; RH FEEDBACK</text>
+            <line x1="156" y1="100" x2="210" y2="100" stroke="#171717" stroke-width="1.8"/>
+            <polygon points="210,95 220,100 210,105" fill="#171717"/>
+            <!-- ESP32-WROOM Controller -->
+            <rect x="220" y="52" width="166" height="96" rx="4" fill="#171717"/>
+            <text x="303" y="84" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#FFFFFF">ESP32-WROOM</text>
+            <text x="303" y="106" text-anchor="middle" font-family="monospace" font-size="10" fill="#93C5FD">CLOSED-LOOP PWM</text>
+            <text x="303" y="126" text-anchor="middle" font-family="monospace" font-size="9" fill="#D4D4D8">THINGSPEAK + BLYNK</text>
+            <line x1="386" y1="100" x2="440" y2="100" stroke="#1D4ED8" stroke-width="1.8"/>
+            <polygon points="440,95 450,100 440,105" fill="#1D4ED8"/>
+            <!-- L298N + 12V DC Fan -->
+            <rect x="450" y="64" width="146" height="72" rx="4" fill="#FFFFFF" stroke="#171717" stroke-width="1.6"/>
+            <text x="523" y="92" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#171717">L298N + 12V FAN</text>
+            <text x="523" y="114" text-anchor="middle" font-family="monospace" font-size="10" fill="#15803D">DUTY CYCLE: 74%</text>
+            <!-- PWM Waveform & Closed-Loop Return -->
+            <rect x="44" y="172" width="552" height="64" rx="4" fill="#FFFFFF" stroke="#171717" stroke-width="1.4"/>
+            <text x="62" y="198" font-family="monospace" font-size="10" fill="#525252">PWM ACTUATION SIGNAL (25 kHz) // AMS1117-3.3V REGULATED RAIL</text>
+            <polyline points="62,222 92,222 92,206 132,206 132,222 162,222 162,206 202,206 202,222 232,222 232,206 272,206 272,222 310,222" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+            <text x="342" y="218" font-family="monospace" font-size="10" fill="#171717">SETPOINT: 26.0°C  |  MEASURED: 28.4°C</text>
+          </svg>
+        `,
         'sensor-bench': `
           <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
             <rect width="640" height="280" fill="#E7E0D2"/>
@@ -1099,7 +1130,7 @@
             <line x1="266" y1="140" x2="344" y2="140" stroke="#1F1E1B" stroke-width="2" stroke-dasharray="5 5"/>
             <polygon points="344,134 356,140 344,146" fill="#B44C2E"/>
             <rect x="372" y="52" width="204" height="176" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
-            <text x="392" y="82" font-family="monospace" font-size="11" fill="#5C5850">SOKO EDGE CHECKOUT</text>
+            <text x="392" y="82" font-family="monospace" font-size="11" fill="#5C5850">SOKOLITE CHECKOUT</text>
             <text x="392" y="114" font-family="monospace" font-size="20" font-weight="bold" fill="#1F1E1B">PAYLOAD: 18 KB</text>
             <text x="392" y="144" font-family="monospace" font-size="12" fill="#2F5233">✓ M-PESA WEBHOOK VERIFIED</text>
             <text x="392" y="172" font-family="monospace" font-size="12" fill="#1F1E1B">✓ SKU INVENTORY LOCKED</text>
@@ -1115,8 +1146,8 @@
             <text x="76" y="148" font-family="monospace" font-size="11" fill="#5C5850">Electrical / Plumbing</text>
             <line x1="208" y1="140" x2="245" y2="140" stroke="#B44C2E" stroke-width="2"/>
             <rect x="245" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#B44C2E" stroke-width="2.2"/>
-            <text x="263" y="94" font-family="monospace" font-size="10" fill="#B44C2E">02 // TRUST</text>
-            <text x="263" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Vetted Fundi</text>
+            <text x="263" y="94" font-family="monospace" font-size="10" fill="#B44C2E">02 // FUNDIGRID</text>
+            <text x="263" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Vetted Tech</text>
             <text x="263" y="148" font-family="monospace" font-size="11" fill="#5C5850">ID + Trade Verified</text>
             <line x1="395" y1="140" x2="432" y2="140" stroke="#B44C2E" stroke-width="2"/>
             <rect x="432" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
@@ -1146,6 +1177,7 @@
       if (entry.visualPreset && entry.visualPreset !== 'auto') return entry.visualPreset;
       const t = (entry.title + ' ' + (entry.tags || []).join(' ')).toLowerCase();
       if (t.includes('silo')) return 'silo-watch';
+      if (t.includes('temp') || t.includes('fan') || t.includes('pwm') || t.includes('dht22')) return 'temp-control';
       if (t.includes('sensor') || t.includes('bench') || t.includes('airflow') || t.includes('esp32') || t.includes('iot')) return 'sensor-bench';
       if (t.includes('soko')) return 'soko';
       if (t.includes('fundi')) return 'fundi';
@@ -1155,20 +1187,24 @@
     function renderEntryMediaHtml(entry, heightClass = 'h-44') {
       if (entry.customImage) {
         return `
-          <div class="${heightClass} w-full overflow-hidden bg-stoneSurface hairline-b">
-            <img src="${escapeAttr(entry.customImage)}" alt="${escapeAttr(entry.title)}" class="w-full h-full object-cover" />
+          <div class="${heightClass} w-full bg-stoneSurface hairline-b overflow-hidden">
+            <img
+              src="${escapeAttr(entry.customImage)}"
+              alt="${escapeAttr(entry.title)}"
+              class="w-full h-full object-cover"
+            />
           </div>
         `;
       }
       const preset = resolveVisualPreset(entry);
       return `
-        <div class="${heightClass} w-full overflow-hidden bg-stoneSurface hairline-b">
+        <div class="${heightClass} w-full bg-stoneSurface hairline-b overflow-hidden">
           ${getProjectIllustrationSvg(preset)}
         </div>
       `;
     }
 
-    // Default seed entries highlighting Silo Watch, Soko, Fundi, IoT & Personal Projects
+    // Default seed entries highlighting Silo Watch, SmartTemp, SokoLite, FundiGrid & Lab Logs
     const SEED_ENTRIES = [
       {
         id: 'seed-silo-watch',
@@ -1181,7 +1217,7 @@
         date: '2026-11-28',
         flagship: true,
         summary: 'End-to-end IoT monitoring platform turning continuous silo temperature and relative humidity probe telemetry into calm, high-contrast operator alerts.',
-        body: '## Problem & Field Context\nBulk grain preservation depends on catching localized moisture migration and thermal drift early—before mold or insect activity escalates.\n\n## System Architecture\n**Silo Watch** pairs multi-depth digital probe nodes over `LoRaWAN` with an editorial, low-noise operator console where healthy bins stay visually quiet and threshold breaches surface with immediate remediation steps.\n\n- Multi-point probe cable assembly calibrated against reference hygrometers\n- Compact `14-byte` binary uplink frames for multi-year battery autonomy\n- Equilibrium moisture content (EMC) alert thresholds tailored per grain type',
+        body: '## Problem & Field Context\nBulk grain preservation depends on catching localized moisture migration and thermal drift early—before mold or insect activity escalates.\n\n## System Architecture\n**Silo Watch** pairs multi-depth digital probe nodes over `LoRaWAN` with a low-noise operator console where healthy bins stay visually quiet and threshold breaches surface with immediate remediation steps.\n\n- Multi-point probe cable assembly calibrated against reference hygrometers\n- Compact `14-byte` binary uplink frames for multi-year battery autonomy\n- Equilibrium moisture content (EMC) alert thresholds tailored per grain type',
         specs: [
           { key: 'MCU & Radio', value: 'ESP32-S3 + SX1262 LoRaWAN' },
           { key: 'Sensors', value: 'Multi-point DS18B20 + SHT45' },
@@ -1197,13 +1233,43 @@
         ],
         changelog: [
           { date: '2026-11-28', note: 'Added equilibrium moisture spoilage threshold alerts to operator view.' },
-          { date: '2026-10-14', note: 'Completed multi-point probe calibration inspired by NCPB silo instrumentation.' }
+          { date: '2026-10-14', note: 'Completed multi-point probe calibration and laser-assisted bin profiling.' }
         ],
         tags: ['iot', 'silo-watch', 'lorawan', 'telemetry', 'agri-tech']
       },
       {
-        id: 'seed-soko',
-        title: 'Soko — Low-Bandwidth Commerce & Merchant Checkout',
+        id: 'seed-smarttemp-fan',
+        title: 'SmartTemp — Closed-Loop IoT Temperature-Controlled Fan System',
+        section: 'portfolio',
+        category: 'Hardware & Systems',
+        visualPreset: 'temp-control',
+        customImage: '',
+        status: 'B.Tech Final Year Project',
+        date: '2026-10-22',
+        flagship: true,
+        summary: 'Closed-loop thermal regulation system using an ESP32-WROOM, DHT22 sensor, L298N H-Bridge driver, and 12V DC fan with real-time PWM speed control and cloud logging.',
+        body: '## Control Loop Architecture\nBuilt as my B.Tech Control Systems capstone project at the Technical University of Kenya, **SmartTemp** continuously samples ambient temperature via a `DHT22` sensor and modulates a `12V DC` fan using hardware `PWM` through an `L298N` H-Bridge driver.\n\n## Embedded Firmware & Cloud Telemetry\n- **Closed-Loop Actuation:** Dynamically scales PWM duty cycle as measured temperature rises above user-defined thermal setpoints\n- **Power Integrity:** Regulated `AMS1117-3.3` stage isolates the `ESP32-WROOM` logic rail from motor switching transients\n- **Dual Cloud Logging:** Streams real-time temperature, humidity, and fan duty cycle to **ThingSpeak** and **Blynk** for remote monitoring and setpoint tuning',
+        specs: [
+          { key: 'Controller', value: 'ESP32-WROOM (Dual-Core Wi-Fi)' },
+          { key: 'Sensor & Driver', value: 'DHT22 + L298N H-Bridge (PWM)' },
+          { key: 'Power Regulation', value: '12V DC Bus + AMS1117-3.3V' },
+          { key: 'Cloud Telemetry', value: 'ThingSpeak + Blynk Mobile App' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
+        milestones: [
+          'Closed-loop PWM duty-cycle speed regulation tuned against thermal step responses',
+          'Real-time telemetry logging and remote threshold control via ThingSpeak and Blynk',
+          'Authored full hardware design, stability testing, and implementation report'
+        ],
+        changelog: [
+          { date: '2026-10-22', note: 'Completed full bench validation, ThingSpeak logging, and technical report.' }
+        ],
+        tags: ['iot', 'smarttemp', 'esp32', 'control-systems', 'pwm', 'thingspeak']
+      },
+      {
+        id: 'seed-sokolite',
+        title: 'SokoLite — Low-Bandwidth Commerce & Merchant Checkout',
         section: 'portfolio',
         category: 'Portfolio',
         visualPreset: 'soko',
@@ -1212,7 +1278,7 @@
         date: '2026-11-18',
         flagship: true,
         summary: 'Commerce storefront and order infrastructure built for East African retailers, pairing instant catalog search with M-Pesa STK Push and card settlement.',
-        body: '## Engineering for Variable Mobile Networks\nSoko was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops',
+        body: '## Engineering for Variable Mobile Networks\n**SokoLite** was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops',
         specs: [
           { key: 'Initial Payload', value: '< 18 KB Gzipped' },
           { key: 'Payment Rails', value: 'M-Pesa Daraja STK Push + Card' },
@@ -1229,18 +1295,18 @@
         changelog: [
           { date: '2026-11-18', note: 'Shipped real-time STK Push callback polling and receipt ledger.' }
         ],
-        tags: ['soko', 'commerce', 'payments', 'm-pesa', 'case-study']
+        tags: ['sokolite', 'commerce', 'payments', 'm-pesa', 'case-study']
       },
       {
-        id: 'seed-fundi',
-        title: 'Fundi — Vetted Skilled Trades Dispatch & Trust Layer',
+        id: 'seed-fundigrid',
+        title: 'FundiGrid — Vetted Skilled Trades Dispatch & Trust Layer',
         section: 'portfolio',
         category: 'Portfolio',
         visualPreset: 'fundi',
         customImage: '',
         status: 'Prototype & Pilot',
         date: '2026-09-14',
-        flagship: true,
+        flagship: false,
         summary: 'Structured booking and verification workflow connecting property managers and homeowners with vetted electrical, plumbing, and repair technicians.',
         body: '## Solving Trust & Scope Ambiguity\nFinding reliable tradespeople often involves guesswork around credentials, arrival windows, and fair pricing.\n\n## Three-Node Dispatch Workflow\n- **01 Diagnostic Intake:** Structured fault checklists capture breaker/pipe symptoms before dispatch\n- **02 Vetted Technician Match:** Surfaces verified trade certifications and live arrival windows\n- **03 Milestone Sign-Off:** Ties payment release to photo-verified completion checklists',
         specs: [
@@ -1259,7 +1325,7 @@
         changelog: [
           { date: '2026-09-14', note: 'Completed 3-node dispatch prototype and electrical fault intake tree.' }
         ],
-        tags: ['fundi', 'marketplace', 'trades', 'booking', 'prototype']
+        tags: ['fundigrid', 'marketplace', 'trades', 'booking', 'prototype']
       },
       {
         id: 'seed-hardware-sensor-bench',
@@ -1292,7 +1358,7 @@
       },
       {
         id: 'seed-blog-editorial-speed',
-        title: 'Why Calm Editorial Interfaces Outperform Noisy Dashboards',
+        title: 'Why Calm Interfaces Outperform Noisy Dashboards',
         section: 'blog',
         category: 'Field Notes / Blog',
         visualPreset: 'editorial',
@@ -1300,17 +1366,17 @@
         status: 'Field Note',
         date: '2026-11-25',
         flagship: false,
-        summary: 'Field notes on using strong typographic hierarchy, hairline rules, and restrained signal color so IoT operators and readers can scan without fatigue.',
-        body: '## Designing for Operator Focus\nWhen software tries to highlight everything at once with saturated cards, badges, and floating widgets, nothing stands out.\n\n- Use a warm, low-glare paper ground (`#F7F5F0`) for extended reading comfort\n- Reserve high-contrast cobalt (`#0047AB`) strictly for primary actions and active states\n- Pair editorial serif headlines with tabular monospace metrics so numbers align vertically',
+        summary: 'Field notes on using clear typographic hierarchy, subtle dividers, and restrained accent color so IoT operators and readers can scan without fatigue.',
+        body: '## Designing for Operator Focus\nWhen software tries to highlight everything at once with saturated cards, badges, and floating widgets, nothing stands out.\n\n- Keep the reading ground clean and uncluttered for extended monitoring\n- Reserve accent color strictly for primary actions and active states\n- Use tabular monospace metrics so sensor readings and timestamps align vertically',
         specs: [],
         repoUrl: '',
         demoUrl: '',
         milestones: [
-          'Three-plane depth layering: watermark, hairline ground, elevated cards',
+          'Clean card hierarchy with low-glare reading ground',
           'Tabular monospace metadata for scannable telemetry and dates'
         ],
         changelog: [],
-        tags: ['design-notes', 'typography', 'editorial', 'ui-architecture']
+        tags: ['design-notes', 'typography', 'ui-architecture']
       },
       {
         id: 'seed-lab-local-archive',
@@ -1579,7 +1645,7 @@
     function restoreSeedEntries() {
       openConfirmModal(
         'Restore Default Seed Entries?',
-        'This will replace your current browser entries with the default Silo Watch, Soko, Fundi, IoT Bench Log, and Blog entries.',
+        'This will replace your current browser entries with the default Silo Watch, SmartTemp, SokoLite, FundiGrid, IoT Bench Log, and Blog entries.',
         () => {
           state.entries = structuredClone(SEED_ENTRIES);
           persistEntries();
@@ -1610,13 +1676,13 @@
         heroSubheading.textContent = 'Essays, architectural trade-offs, and honest notes on shipping software and IoT hardware.';
       } else if (view === 'portfolio') {
         heroPosterTitle.textContent = 'Portfolio & IoT Systems';
-        heroSubheading.textContent = 'Selected IoT telemetry systems and product builds across agriculture, commerce, and skilled trades.';
+        heroSubheading.textContent = 'Selected IoT telemetry systems, closed-loop control builds, and lightweight software prototypes.';
       } else if (view === 'projects') {
         heroPosterTitle.textContent = 'Personal Projects & Workbench Logs';
         heroSubheading.textContent = 'Hardware experiments, sensor calibration bench tests, and personal tooling updates.';
       } else {
-        heroPosterTitle.textContent = 'Sebastian Nzioka — Notes on control systems, IoT hardware, and software.';
-        heroSubheading.innerHTML = 'I write field notes from building embedded telemetry tools and software—including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">Soko</strong>, and <strong class="font-medium text-ink">Fundi</strong>—alongside hardware bench logs from my workbench.';
+        heroPosterTitle.textContent = 'Hi, I\u2019m Sebastian Nzioka.';
+        heroSubheading.innerHTML = 'I\u2019m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software\u2014including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>.';
       }
 
       renderFeed();
@@ -1696,7 +1762,7 @@
 
     function renderFlagshipStrip() {
       const strip = document.getElementById('flagshipStrip');
-      const flagshipNames = ['silo watch', 'soko', 'fundi'];
+      const flagshipNames = ['silo watch', 'smarttemp', 'sokolite'];
       const flagshipEntries = flagshipNames
         .map(name => state.entries.find(e => e.title.toLowerCase().startsWith(name)))
         .filter(Boolean);
@@ -1718,7 +1784,7 @@
             <div class="p-4 flex items-start justify-between gap-3 w-full">
               <div>
                 <div class="tabular-mono text-[11px] uppercase tracking-wider text-cobalt mb-1">${escapeHtml(item.status || 'Portfolio')}</div>
-                <div class="font-serif text-2xl text-ink group-hover:text-cobalt transition-colors leading-tight">${escapeHtml(shortName)}</div>
+                <div class="font-serif text-xl font-semibold text-ink group-hover:text-cobalt transition-colors leading-tight">${escapeHtml(shortName)}</div>
                 <p class="text-xs text-inkMuted mt-1">${escapeHtml(item.summary)}</p>
               </div>
               <span class="tabular-mono text-xs text-inkMuted group-hover:text-cobalt shrink-0 pt-1">&rarr;</span>
